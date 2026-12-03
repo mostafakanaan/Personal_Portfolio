@@ -127,12 +127,13 @@
       <div class="c-go"><span data-t="learnGo"></span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
     </a>
-    <div class="choice play soon" aria-disabled="true">
+    <a class="choice play" href="/play">
       <div class="c-ico">🎮</div>
-      <div class="c-title"><span data-t="play"></span><span class="badge" data-t="soon"></span></div>
+      <div class="c-title" data-t="play"></div>
       <div class="c-desc" data-t="playDesc"></div>
-      <div class="c-go" style="opacity:.6" data-t="playGo"></div>
-    </div>
+      <div class="c-go"><span data-t="playGo"></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
   </section>
 
   <div class="section-h" data-t="levelsH"></div>
@@ -164,7 +165,7 @@ const T = {
   de: { brand:"Deutsch lernen", eyebrow:"Deutsch als Fremdsprache", h1a:"Deutsch lernen,", h1b:"Schritt für Schritt.",
     lead:"Übungen von A1 bis B2 und Spiele für die Klasse. Kostenlos, ohne Anmeldung, direkt auf dem Handy.",
     learn:"Lernen", learnDesc:"Aufgaben mit Lesen, Grammatik und Hörverstehen – sortiert nach Niveau.", learnGo:"Zu den Aufgaben",
-    play:"Spielen", soon:"Bald", playDesc:"Live-Spiele in der Klasse: QR-Code scannen, Namen eingeben und gegeneinander antreten.", playGo:"Bald verfügbar",
+    play:"Spielen", soon:"Bald", playDesc:"Live-Spiele in der Klasse: QR-Code scannen, Namen eingeben und gegeneinander antreten.", playGo:"Spiel beitreten",
     levelsH:"Niveaus", a1:"Einstieg", a2:"Grundlagen", b1:"Mittelstufe", b2:"Gute Mittelstufe",
     howH:"So funktioniert's",
     s1h:"Niveau wählen", s1p:"Starte bei A1 oder dort, wo du gerade stehst.",
@@ -174,7 +175,7 @@ const T = {
   en: { brand:"Learn German", eyebrow:"German as a foreign language", h1a:"Learn German,", h1b:"step by step.",
     lead:"Exercises from A1 to B2 and games for the classroom. Free, no sign-up, right on your phone.",
     learn:"Learn", learnDesc:"Exercises with reading, grammar and listening – sorted by level.", learnGo:"Go to exercises",
-    play:"Play", soon:"Soon", playDesc:"Live classroom games: scan the QR code, enter your name and compete.", playGo:"Coming soon",
+    play:"Play", soon:"Soon", playDesc:"Live classroom games: scan the QR code, enter your name and compete.", playGo:"Join a game",
     levelsH:"Levels", a1:"Beginner", a2:"Elementary", b1:"Intermediate", b2:"Upper intermediate",
     howH:"How it works",
     s1h:"Choose your level", s1p:"Start at A1 or wherever you are right now.",
@@ -184,7 +185,7 @@ const T = {
   es: { brand:"Aprender alemán", eyebrow:"Alemán como lengua extranjera", h1a:"Aprende alemán,", h1b:"paso a paso.",
     lead:"Ejercicios del A1 al B2 y juegos para la clase. Gratis, sin registro y desde el móvil.",
     learn:"Aprender", learnDesc:"Ejercicios de lectura, gramática y comprensión auditiva, ordenados por nivel.", learnGo:"Ir a los ejercicios",
-    play:"Jugar", soon:"Pronto", playDesc:"Juegos en vivo en clase: escanea el código QR, escribe tu nombre y compite.", playGo:"Muy pronto",
+    play:"Jugar", soon:"Pronto", playDesc:"Juegos en vivo en clase: escanea el código QR, escribe tu nombre y compite.", playGo:"Unirse a un juego",
     levelsH:"Niveles", a1:"Inicial", a2:"Básico", b1:"Intermedio", b2:"Intermedio alto",
     howH:"Cómo funciona",
     s1h:"Elige tu nivel", s1p:"Empieza en A1 o en el nivel en el que estés.",
@@ -194,7 +195,7 @@ const T = {
   fr: { brand:"Apprendre l'allemand", eyebrow:"Allemand langue étrangère", h1a:"Apprends l'allemand,", h1b:"pas à pas.",
     lead:"Des exercices de A1 à B2 et des jeux pour la classe. Gratuit, sans inscription, directement sur ton téléphone.",
     learn:"Apprendre", learnDesc:"Exercices de lecture, de grammaire et de compréhension orale, classés par niveau.", learnGo:"Voir les exercices",
-    play:"Jouer", soon:"Bientôt", playDesc:"Jeux en direct en classe : scanne le QR code, entre ton prénom et affronte les autres.", playGo:"Bientôt disponible",
+    play:"Jouer", soon:"Bientôt", playDesc:"Jeux en direct en classe : scanne le QR code, entre ton prénom et affronte les autres.", playGo:"Rejoindre une partie",
     levelsH:"Niveaux", a1:"Débutant", a2:"Élémentaire", b1:"Intermédiaire", b2:"Intermédiaire avancé",
     howH:"Comment ça marche",
     s1h:"Choisis ton niveau", s1p:"Commence au A1 ou là où tu en es.",
@@ -204,7 +205,7 @@ const T = {
   ru: { brand:"Учим немецкий", eyebrow:"Немецкий как иностранный", h1a:"Учи немецкий", h1b:"шаг за шагом.",
     lead:"Упражнения от A1 до B2 и игры для класса. Бесплатно, без регистрации, прямо в телефоне.",
     learn:"Учиться", learnDesc:"Задания на чтение, грамматику и аудирование – по уровням.", learnGo:"К заданиям",
-    play:"Играть", soon:"Скоро", playDesc:"Игры в классе в реальном времени: отсканируй QR-код, введи имя и соревнуйся.", playGo:"Скоро",
+    play:"Играть", soon:"Скоро", playDesc:"Игры в классе в реальном времени: отсканируй QR-код, введи имя и соревнуйся.", playGo:"Войти в игру",
     levelsH:"Уровни", a1:"Начальный", a2:"Элементарный", b1:"Средний", b2:"Выше среднего",
     howH:"Как это работает",
     s1h:"Выбери уровень", s1p:"Начни с A1 или с того уровня, где ты сейчас.",
@@ -214,7 +215,7 @@ const T = {
   ar: { brand:"تعلّم الألمانية", eyebrow:"الألمانية كلغة أجنبية", h1a:"تعلّم الألمانية", h1b:"خطوة بخطوة.",
     lead:"تمارين من مستوى A1 إلى B2 وألعاب للصف. مجاناً، بدون تسجيل، ومباشرةً على هاتفك.",
     learn:"تعلّم", learnDesc:"تمارين في القراءة والقواعد والاستماع، مرتّبة حسب المستوى.", learnGo:"إلى التمارين",
-    play:"العب", soon:"قريباً", playDesc:"ألعاب مباشرة في الصف: امسح رمز QR، اكتب اسمك، ونافس زملاءك.", playGo:"قريباً",
+    play:"العب", soon:"قريباً", playDesc:"ألعاب مباشرة في الصف: امسح رمز QR، اكتب اسمك، ونافس زملاءك.", playGo:"انضم إلى لعبة",
     levelsH:"المستويات", a1:"مبتدئ", a2:"أساسي", b1:"متوسط", b2:"فوق المتوسط",
     howH:"كيف يعمل",
     s1h:"اختر مستواك", s1p:"ابدأ من A1 أو من المستوى الذي وصلت إليه.",
@@ -224,7 +225,7 @@ const T = {
   fa: { brand:"یادگیری آلمانی", eyebrow:"آلمانی به‌عنوان زبان خارجی", h1a:"آلمانی یاد بگیر،", h1b:"قدم به قدم.",
     lead:"تمرین‌ها از سطح A1 تا B2 و بازی برای کلاس. رایگان، بدون ثبت‌نام، مستقیم روی گوشی.",
     learn:"یادگیری", learnDesc:"تمرین‌های خواندن، دستور زبان و شنیداری، مرتب‌شده بر اساس سطح.", learnGo:"رفتن به تمرین‌ها",
-    play:"بازی", soon:"به‌زودی", playDesc:"بازی زنده در کلاس: کد QR را اسکن کن، اسمت را بنویس و رقابت کن.", playGo:"به‌زودی",
+    play:"بازی", soon:"به‌زودی", playDesc:"بازی زنده در کلاس: کد QR را اسکن کن، اسمت را بنویس و رقابت کن.", playGo:"ورود به بازی",
     levelsH:"سطح‌ها", a1:"مبتدی", a2:"مقدماتی", b1:"متوسط", b2:"بالاتر از متوسط",
     howH:"چطور کار می‌کند",
     s1h:"سطحت را انتخاب کن", s1p:"از A1 شروع کن یا از سطحی که الان در آن هستی.",

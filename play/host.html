@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spielen · Lehrer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a18'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E🎮%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/play/static/qrcode.js"></script>
+<script src="/play/static/content.js"></script>
+<style>
+  :root{--bg:#0b1220;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.08);--line:rgba(255,255,255,.1);--ink:#eef3f8;--muted:#93a1b5;
+    --teal:#21d4b4;--orange:#ff7a18;--red:#ff4d6d;--blue:#3d8bfd;--green:#2fbf71;--yellow:#ffc531;--purple:#a66cff;
+    --berlin:#ff7a18;--wien:#3d8bfd}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:"Space Grotesk",system-ui,sans-serif;color:var(--ink);background:radial-gradient(1000px 600px at 90% -10%,rgba(33,212,180,.13),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(255,122,24,.1),transparent 60%),var(--bg);min-height:100vh}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .btn{border:0;border-radius:12px;padding:11px 18px;font-weight:600;background:var(--card2);border:1px solid var(--line)}
+  .btn:hover{background:rgba(255,255,255,.13)}
+  .btn.primary{background:var(--teal);color:#062019;border-color:transparent}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.orange{background:var(--orange);color:#1d0d00;border-color:transparent}
+  .btn.danger{color:#ffb3c0}
+  .btn.big{font-size:20px;padding:14px 26px;border-radius:14px}
+  .btn:disabled{opacity:.45;cursor:default}
+
+  .top{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(11,18,32,.7);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+  .top .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:inherit}
+  .top .logo{width:34px;height:34px;border-radius:10px;background:var(--orange);display:grid;place-items:center;font-size:18px}
+  .top .spacer{flex:1}
+  .codepill{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:15px;color:var(--muted)}
+  .codepill b{color:var(--ink);font-size:22px;letter-spacing:.12em}
+  .count{color:var(--muted);font-size:15px}
+  .switch{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;cursor:pointer;user-select:none}
+  .switch i{width:40px;height:22px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative;transition:.2s}
+  .switch i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:.2s}
+  .switch.on i{background:rgba(33,212,180,.3)} .switch.on i::after{left:20px;background:var(--teal)}
+
+  main{padding:26px 22px 180px;max-width:1300px;margin:0 auto}
+  .lobby{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:22px;margin-bottom:34px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+  .join{text-align:center}
+  .join .qr{background:#fff;border-radius:16px;padding:12px;display:inline-block;margin-bottom:14px}
+  .join .qr svg{display:block;width:240px;height:240px}
+  .join .url{color:var(--muted);font-size:15px}
+  .join .url b{color:var(--ink)}
+  .join .code{font-size:58px;font-weight:700;letter-spacing:.14em;line-height:1.1;margin-top:4px}
+  .h2{font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .h2 .grow{flex:1}
+  .players{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:120px}
+  .chip{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-weight:500;animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+  .chip .av{font-size:20px}
+  .chip .sc{color:var(--muted);font-size:13px}
+  .chip.off{opacity:.4}
+  .chip.berlin{border-color:color-mix(in srgb,var(--berlin) 60%,transparent)} .chip.wien{border-color:color-mix(in srgb,var(--wien) 60%,transparent)}
+  .chip .x{border:0;background:none;color:var(--muted);font-size:14px;padding:0 0 0 4px;opacity:0}
+  .chip:hover .x{opacity:1}
+  .empty{color:var(--muted);padding:30px 0;text-align:center;width:100%}
+  .teamsbar{display:flex;gap:10px;margin-top:14px}
+  .teamsbar div{flex:1;padding:10px 14px;border-radius:14px;font-weight:600;display:flex;justify-content:space-between}
+  .t-berlin{background:color-mix(in srgb,var(--berlin) 18%,transparent);color:#ffc49b}
+  .t-wien{background:color-mix(in srgb,var(--wien) 18%,transparent);color:#a9c9ff}
+
+  .group-title{font-size:20px;font-weight:700;margin:26px 0 12px}
+  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .game{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:.15s}
+  .game:hover{transform:translateY(-2px);border-color:rgba(33,212,180,.45);background:var(--card2)}
+  .game .gi{font-size:30px}
+  .game .gt{font-size:19px;font-weight:700}
+  .game .gd{color:var(--muted);font-size:14px;line-height:1.45}
+  .game .gl{font-size:12px;color:var(--teal);font-weight:600;letter-spacing:.04em}
+
+  /* settings modal */
+  .modal{position:fixed;inset:0;background:rgba(3,6,12,.7);display:none;place-items:center;z-index:50;padding:20px}
+  .modal.open{display:grid}
+  .sheet{background:#111b2e;border:1px solid var(--line);border-radius:22px;padding:26px;width:min(560px,100%);max-height:90vh;overflow:auto}
+  .sheet h3{font-size:24px;margin-bottom:4px}
+  .sheet .gd{color:var(--muted);margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px}
+  .seg button.on{background:rgba(33,212,180,.18);border-color:var(--teal);color:#bff5ea}
+  .field input[type=number],.field select,.field textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .field select option{background:#111b2e}
+  .field textarea{min-height:110px;resize:vertical;font-size:14px}
+  .row{display:flex;gap:12px}.row>*{flex:1}
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:8px}
+  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+  /* game stage */
+  .stage{display:flex;flex-direction:column;gap:18px}
+  .stagebar{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:16px}
+  .stagebar .title{font-weight:700;color:var(--ink);font-size:18px}
+  .stagebar .grow{flex:1}
+  .timer{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}
+  .timer i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--orange));width:100%;transform-origin:left}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px;text-align:center;position:relative}
+  .q .tag{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(33,212,180,.14);color:var(--teal);font-weight:600;margin-bottom:12px}
+  .q .emoji{font-size:110px;line-height:1.1}
+  .q .prompt{font-size:clamp(34px,5vw,64px);font-weight:700;letter-spacing:-.02em}
+  .q .sub{color:var(--muted);font-size:26px;margin-top:6px}
+  .q .answered{position:absolute;right:22px;top:18px;color:var(--muted);font-size:18px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .opt{border-radius:18px;padding:22px;font-size:30px;font-weight:700;text-align:center;position:relative;background:var(--c);color:#fff;transition:.3s}
+  .opt .n{position:absolute;right:14px;bottom:8px;font-size:18px;opacity:.85}
+  .opt.dim{opacity:.25}
+  .opt.win{box-shadow:0 0 0 4px #fff inset}
+  .tokens{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+  .tok{padding:10px 16px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:26px;font-weight:600}
+  .reveal{font-size:clamp(28px,4vw,50px);font-weight:700;color:var(--teal);margin-top:10px}
+  .board{display:grid;gap:8px}
+  .brow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:20px}
+  .brow .r{width:34px;font-weight:700;color:var(--muted)}
+  .brow .nm{flex:1;font-weight:600}
+  .brow .pts{font-weight:700}
+  .brow .plus{color:var(--green);font-size:16px;margin-left:8px}
+  .split{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+  .controls{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .bigletter{font-size:140px;font-weight:700;line-height:1;color:var(--orange)}
+  .chain{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .chain span{padding:8px 14px;border-radius:12px;background:var(--card2);font-size:22px}
+  .chain span b{color:var(--orange)}
+  .alive{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .alive .chip.turn{border-color:var(--orange);background:rgba(255,122,24,.2);transform:scale(1.08)}
+  .alive .chip.out{opacity:.3;text-decoration:line-through}
+  .called{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+  .called span{font-size:34px;opacity:.6}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .stmt{background:var(--card2);border:2px solid var(--line);border-radius:18px;padding:22px;font-size:24px;font-weight:600;position:relative;text-align:left;transition:.3s}
+  .stmt .L{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--c);color:#fff;font-weight:700;margin-right:10px}
+  .stmt.lie{border-color:var(--red);background:rgba(255,77,109,.15)}
+  .stmt.truth{opacity:.55}
+  .stmt .n{position:absolute;right:14px;bottom:10px;color:var(--muted);font-size:16px}
+  .sentences{display:grid;gap:10px}
+  .sent{display:flex;align-items:flex-start;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:22px;text-align:left;width:100%}
+  .sent .num{font-weight:700;color:var(--teal);min-width:28px}
+  .sent .txt{flex:1}
+  .sent .meta{color:var(--muted);font-size:15px;white-space:nowrap}
+  .sent.bad{opacity:.45;text-decoration:line-through;border-color:var(--red)}
+  .sent.best{border-color:var(--yellow);background:rgba(255,197,49,.1)}
+  .wordchips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .wordchips span{font-size:clamp(30px,4vw,52px);font-weight:700;padding:10px 24px;border-radius:18px;background:var(--card2);border:1px solid var(--line)}
+  .done{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .done .chip.ok{border-color:var(--green);background:rgba(47,191,113,.16)}
+  .hot{display:flex;align-items:center;justify-content:center;gap:18px;font-size:40px;font-weight:700}
+  .hot .av{font-size:90px}
+
+  /* podium */
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin:30px 0 20px;min-height:360px}
+  .pod{width:min(220px,28vw);text-align:center;animation:rise .9s cubic-bezier(.2,1.2,.4,1) both}
+  .pod .av{font-size:60px}
+  .pod .nm{font-size:24px;font-weight:700;margin:4px 0}
+  .pod .pt{color:var(--muted);font-size:18px;margin-bottom:8px}
+  .pod .blk{border-radius:18px 18px 0 0;display:grid;place-items:center;font-size:56px;font-weight:700;color:#0b1220}
+  .pod.p1 .blk{height:220px;background:linear-gradient(#ffd75e,#e9ab17)} .pod.p1{animation-delay:.9s}
+  .pod.p2 .blk{height:160px;background:linear-gradient(#e8eef6,#aab6c6)} .pod.p2{animation-delay:.45s}
+  .pod.p3 .blk{height:120px;background:linear-gradient(#f3b07a,#c97a3d)}
+  .teamwin{text-align:center;font-size:28px;font-weight:700;margin-bottom:10px}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+  .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  @keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:600;z-index:70;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1}
+  .miniqr{position:fixed;left:18px;bottom:18px;background:#fff;padding:8px;border-radius:12px;z-index:30;text-align:center;color:#0b1220;font-weight:700;font-size:14px;cursor:pointer}
+  .miniqr svg{display:block;width:110px;height:110px}
+  .miniqr.bigqr svg{width:min(60vh,420px);height:min(60vh,420px)}
+  .hidden{display:none!important}
+  @media (max-width:900px){.lobby,.split{grid-template-columns:1fr}.cards3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="/"><span class="logo">🎮</span>Spielen</a>
+  <div class="codepill hidden" id="codePill">Code <b id="codeTop">····</b></div>
+  <span class="count" id="countTop"></span>
+  <div class="spacer"></div>
+  <div class="switch" id="teamSwitch" title="Teams Berlin vs. Wien"><i></i>Teams</div>
+  <button class="btn" id="resetBtn" title="Alle Punkte auf 0 setzen">Punkte zurücksetzen</button>
+  <button class="btn danger hidden" id="stopBtn">⏹ Spiel beenden</button>
+  <button class="btn" id="newRoomBtn" title="Neuen Raum mit neuem Code öffnen">Neuer Raum</button>
+</div>
+
+<main id="main">
+  <section id="lobbyView">
+    <div class="lobby">
+      <div class="panel join">
+        <div class="qr" id="qrBig"></div>
+        <div class="url">Scannen oder öffnen: <b id="joinUrl">deutsch.mkanaan.de/play</b></div>
+        <div class="code" id="codeBig">····</div>
+      </div>
+      <div class="panel">
+        <div class="h2"><span>Spieler</span><span id="countLobby"></span><span class="grow"></span></div>
+        <div class="players" id="players"><div class="empty">Noch niemand da – scannt den QR-Code! 📱</div></div>
+        <div class="teamsbar hidden" id="teamsBar"><div class="t-berlin">🧡 Team Berlin <span id="scBerlin">0</span></div><div class="t-wien">💙 Team Wien <span id="scWien">0</span></div></div>
+      </div>
+    </div>
+    <div id="gameGroups"></div>
+  </section>
+  <section id="stageView" class="hidden"></section>
+</main>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="miniqr hidden" id="miniQr" title="Zum Vergrößern klicken"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const C = window.CONTENT;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const COLORS = ["var(--blue)", "var(--red)", "var(--green)", "var(--purple)"];
+const ART_COLORS = { der: "var(--blue)", die: "var(--red)", das: "var(--green)", richtig: "var(--green)", falsch: "var(--red)" };
+
+// ───────────── connection ─────────────
+const S = { code: null, token: null, ws: null, players: [], teams: false, onAnswer: null, running: false, abort: false, skip: null, streak: {}, connected: false };
+const store = { get() { try { return JSON.parse(localStorage.getItem("playHost") || "null"); } catch { return null; } }, set(v) { try { localStorage.setItem("playHost", JSON.stringify(v)); } catch {} } };
+
+async function newRoom() {
+  const r = await fetch("/play/api/new", { method: "POST" });
+  if (!r.ok) { toast("Kein freier Raum – gleich nochmal versuchen"); return; }
+  const { code, hostToken } = await r.json();
+  S.code = code; S.token = hostToken; store.set({ code, token: hostToken, ts: Date.now() });
+  connect();
+}
+function connect() {
+  if (S.ws) { try { S.ws.onclose = null; S.ws.close(); } catch {} }
+  const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/play/ws/${S.code}`);
+  S.ws = ws;
+  ws.onopen = () => ws.send(JSON.stringify({ t: "hello", role: "host", token: S.token }));
+  ws.onmessage = e => { const m = JSON.parse(e.data); handle(m); };
+  ws.onclose = () => { S.connected = false; setTimeout(() => { if (S.ws === ws) connect(); }, 1500); };
+  showCode();
+}
+function handle(m) {
+  if (m.t === "welcome") { S.connected = true; }
+  else if (m.t === "error" && m.code === "auth") { S.ws.onclose = null; newRoom(); }
+  else if (m.t === "state") { S.players = m.players; S.teams = m.teams; renderPlayers(); if (S.onState) S.onState(); }
+  else if (m.t === "answer") { if (S.onAnswer) S.onAnswer(m.pid, m.qid, m.value, m.ms); }
+}
+function send(obj) { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(obj)); }
+const view = (to, v) => send({ t: "view", to, view: v });
+const award = list => { list = list.filter(a => a.pts); if (list.length) send({ t: "award", list }); for (const a of list) { const p = S.players.find(x => x.pid === a.pid); if (p) p.score += a.pts; } };
+const closeQ = qid => send({ t: "close", qid });
+setInterval(() => send({ t: "ping" }), 25000);
+
+// ───────────── lobby ─────────────
+const joinUrl = () => `${location.host}/play/${S.code}`;
+function qrSvg(text) { const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 6, margin: 0, scalable: true }); }
+function showCode() {
+  $("#codeBig").textContent = S.code; $("#codeTop").textContent = S.code; $("#codePill").classList.remove("hidden");
+  $("#joinUrl").textContent = joinUrl();
+  const svg = qrSvg(`${location.protocol}//${joinUrl()}`);
+  $("#qrBig").innerHTML = svg; $("#miniQr").innerHTML = svg + `<div>${S.code}</div>`;
+}
+const online = () => S.players.filter(p => p.online);
+function renderPlayers() {
+  const list = S.players;
+  $("#countTop").textContent = `${online().length} online`;
+  $("#countLobby").textContent = list.length ? `(${online().length}/${list.length})` : "";
+  $("#players").innerHTML = list.length ? list.map(p => `<span class="chip ${p.online ? "" : "off"} ${p.team || ""}"><span class="av">${p.avatar}</span>${esc(p.name)}<span class="sc">${p.score}</span><button class="x" data-kick="${p.pid}" title="Entfernen">✕</button></span>`).join("")
+    : `<div class="empty">Noch niemand da – scannt den QR-Code! 📱</div>`;
+  $("#teamSwitch").classList.toggle("on", S.teams);
+  $("#teamsBar").classList.toggle("hidden", !S.teams);
+  if (S.teams) { const t = teamTotals(); $("#scBerlin").textContent = t.berlin; $("#scWien").textContent = t.wien; }
+}
+function teamTotals() { const t = { berlin: 0, wien: 0 }; for (const p of S.players) if (p.team) t[p.team] += p.score; return t; }
+$("#players").addEventListener("click", e => { const b = e.target.closest("[data-kick]"); if (b && confirm("Spieler entfernen?")) send({ t: "kick", pid: b.dataset.kick }); });
+$("#teamSwitch").addEventListener("click", () => send({ t: "teams", on: !S.teams }));
+$("#resetBtn").addEventListener("click", () => { if (confirm("Alle Punkte auf 0 setzen?")) send({ t: "reset-scores" }); });
+$("#newRoomBtn").addEventListener("click", () => { if (confirm("Neuen Raum öffnen? Alle Spieler müssen neu beitreten.")) { send({ t: "end" }); newRoom(); } });
+$("#stopBtn").addEventListener("click", () => { if (confirm("Spiel beenden und zurück zur Auswahl?")) stopGame(); });
+$("#miniQr").addEventListener("click", () => $("#miniQr").classList.toggle("bigqr"));
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
+
+// ───────────── games catalogue ─────────────
+const TOPIC_FIELD = { key: "topic", type: "topic" };
+const GAMES = [
+  { id: "artikel", group: "Schnelle Runden", icon: "⚡", title: "Der, die, das Blitz", level: "A1–B1",
+    desc: "Ein Nomen erscheint – alle tippen den Artikel. Wer schneller ist, bekommt mehr Punkte.",
+    defaults: { level: "A1", topic: "all", count: 10, seconds: 10 }, fields: ["level", "topic", "count", "seconds", "custom"] },
+  { id: "verb", group: "Schnelle Runden", icon: "🥊", title: "Verb-Duell", level: "A1–B1",
+    desc: "„wir ___ (fahren)“ – vier Möglichkeiten. Präsens, Perfekt oder Präteritum.",
+    defaults: { level: "A1", count: 10, seconds: 15, tenses: ["praesens"] }, fields: ["level", "tenses", "count", "seconds"] },
+  { id: "snake", group: "Schnelle Runden", icon: "🐍", title: "Wortschlange", level: "A1–B1",
+    desc: "Reihum ein Wort mit dem letzten Buchstaben des vorherigen. Zu langsam oder doppelt? Raus!",
+    defaults: { seconds: 15 }, fields: ["seconds"] },
+  { id: "tf", group: "Schnelle Runden", icon: "✅", title: "Richtig oder falsch", level: "A1–B1",
+    desc: "Bild, Artikel oder Verbform – stimmt das? Serien bringen Bonuspunkte.",
+    defaults: { level: "A1", topic: "all", count: 12, seconds: 8 }, fields: ["level", "topic", "count", "seconds", "custom"] },
+  { id: "puzzle", group: "Teamspiele", icon: "🧩", title: "Satzpuzzle", level: "A1–B1",
+    desc: "Die Wörter sind durcheinander – bringt sie in die richtige Reihenfolge. Super im Team-Modus.",
+    defaults: { level: "A1", count: 6, seconds: 40 }, fields: ["level", "count", "seconds"] },
+  { id: "bingo", group: "Teamspiele", icon: "🎱", title: "Bingo", level: "A1–A2",
+    desc: "Jeder bekommt eine eigene Karte. Ein Bild erscheint – wer das Wort hat, markiert es. 3 in einer Reihe = Bingo!",
+    defaults: { level: "A1", topic: "all", autoSeconds: 12 }, fields: ["level", "topic", "autoSeconds", "custom"] },
+  { id: "who", group: "Teamspiele", icon: "🔥", title: "Wer bin ich?", level: "A2–B1",
+    desc: "Eine Person sitzt auf dem heißen Stuhl und bekommt ein geheimes Wort. Die anderen fragen Ja/Nein und raten.",
+    defaults: { level: "A1", topic: "all", count: 4, seconds: 90 }, fields: ["level", "topic", "count", "seconds", "custom"] },
+  { id: "lie", group: "Kreativ (B1)", icon: "🕵️", title: "Lügendetektor", level: "A2–B1",
+    desc: "Alle schreiben 2 wahre Sätze und 1 Lüge über sich. Die Klasse rät die Lüge.",
+    defaults: { seconds: 180, voteSeconds: 30 }, fields: ["seconds", "voteSeconds"] },
+  { id: "battle", group: "Kreativ (B1)", icon: "✍️", title: "Satzbau-Battle", level: "A2–B1",
+    desc: "Drei Wörter – ein Satz. Danach stimmt die Klasse für den besten Satz. Fehler kannst du markieren.",
+    defaults: { level: "A2", topic: "all", count: 3, seconds: 90, voteSeconds: 45 }, fields: ["level", "topic", "count", "seconds", "voteSeconds", "custom"] },
+];
+const FIELD_LABEL = { count: "Runden / Fragen", seconds: "Sekunden pro Frage", voteSeconds: "Sekunden zum Abstimmen", autoSeconds: "Neues Bild alle … Sekunden (0 = von Hand)" };
+const SECONDS_LABEL = { snake: "Sekunden pro Zug", lie: "Sekunden zum Schreiben", battle: "Sekunden zum Schreiben", who: "Sekunden pro Runde" };
+
+function renderCatalogue() {
+  const groups = [...new Set(GAMES.map(g => g.group))];
+  $("#gameGroups").innerHTML = groups.map(gr => `<div class="group-title">${gr}</div><div class="games">${GAMES.filter(g => g.group === gr).map(g =>
+    `<button class="game" data-game="${g.id}"><span class="gi">${g.icon}</span><span class="gt">${g.title}</span><span class="gd">${g.desc}</span><span class="gl">${g.level}</span></button>`).join("")}</div>`).join("");
+}
+$("#gameGroups").addEventListener("click", e => { const b = e.target.closest("[data-game]"); if (b) openSettings(GAMES.find(g => g.id === b.dataset.game)); });
+
+function loadSettings(g) { try { return { ...g.defaults, ...(JSON.parse(localStorage.getItem("play.set." + g.id) || "{}")) }; } catch { return { ...g.defaults }; } }
+function openSettings(g) {
+  const s = loadSettings(g);
+  const customText = localStorage.getItem("play.custom") || "";
+  const onlyCustom = localStorage.getItem("play.onlyCustom") === "1";
+  const f = g.fields;
+  const seg = (key, opts, val) => `<div class="seg" data-seg="${key}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(val) === v ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  $("#sheet").innerHTML = `
+    <h3>${g.icon} ${g.title}</h3><div class="gd">${g.desc}</div>
+    ${f.includes("level") ? `<div class="field"><label>Niveau</label>${seg("level", C.LEVELS.map(l => [l, l]), s.level)}</div>` : ""}
+    ${f.includes("tenses") ? `<div class="field"><label>Zeitformen</label><div class="seg" data-multi="tenses">${[["praesens", "Präsens"], ["perfekt", "Perfekt"], ["praeteritum", "Präteritum"]].map(([v, l]) => `<button type="button" data-v="${v}" class="${(s.tenses || []).includes(v) ? "on" : ""}">${l}</button>`).join("")}</div></div>` : ""}
+    ${f.includes("topic") ? `<div class="field"><label>Thema</label><select id="fTopic"><option value="all">🌍 Alle Themen</option>${Object.entries(C.TOPICS).map(([k, l]) => `<option value="${k}" ${s.topic === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>` : ""}
+    <div class="row">${["count", "seconds", "voteSeconds", "autoSeconds"].filter(k => f.includes(k)).map(k => `<div class="field"><label>${k === "seconds" && SECONDS_LABEL[g.id] ? SECONDS_LABEL[g.id] : FIELD_LABEL[k]}</label><input type="number" id="f_${k}" min="${k === "autoSeconds" ? 0 : 1}" max="600" value="${s[k]}"></div>`).join("")}</div>
+    ${f.includes("custom") ? `<div class="field"><label>Eigene Wörter (eins pro Zeile, mit Artikel, optional ein Emoji)</label><textarea id="fCustom" placeholder="der Tisch 🪑\ndie Tafel\ndas Wörterbuch 📕">${esc(customText)}</textarea>
+      <label class="check"><input type="checkbox" id="fOnlyCustom" ${onlyCustom ? "checked" : ""}> Nur meine eigenen Wörter benutzen</label></div>` : ""}
+    <div class="actions"><button class="btn" id="cancelSet">Abbrechen</button><button class="btn primary big" id="startGame">Start ▶</button></div>`;
+  $("#modal").classList.add("open");
+  $("#sheet").onclick = e => {
+    const b = e.target.closest(".seg button"); if (!b) return;
+    const segEl = b.parentElement;
+    if (segEl.dataset.multi) { b.classList.toggle("on"); if (!segEl.querySelector(".on")) b.classList.add("on"); }
+    else { segEl.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); }
+  };
+  $("#cancelSet").onclick = () => $("#modal").classList.remove("open");
+  $("#startGame").onclick = () => {
+    const set = { ...s };
+    const lv = $("#sheet [data-seg=level] .on"); if (lv) set.level = lv.dataset.v;
+    const tn = $("#sheet [data-multi=tenses]"); if (tn) set.tenses = [...tn.querySelectorAll(".on")].map(x => x.dataset.v);
+    if ($("#fTopic")) set.topic = $("#fTopic").value;
+    for (const k of ["count", "seconds", "voteSeconds", "autoSeconds"]) { const el = $("#f_" + k); if (el) set[k] = Math.max(k === "autoSeconds" ? 0 : 1, Math.min(600, parseInt(el.value, 10) || g.defaults[k])); }
+    try { localStorage.setItem("play.set." + g.id, JSON.stringify(set)); } catch {}
+    if ($("#fCustom")) {
+      try { localStorage.setItem("play.custom", $("#fCustom").value); localStorage.setItem("play.onlyCustom", $("#fOnlyCustom").checked ? "1" : "0"); } catch {}
+      set.custom = C.parseCustom($("#fCustom").value); set.onlyCustom = $("#fOnlyCustom").checked;
+    }
+    $("#modal").classList.remove("open");
+    startGame(g, set);
+  };
+}
+
+// ───────────── game runtime helpers ─────────────
+function stage(html) { $("#stageView").innerHTML = html; }
+function showStage(on) {
+  $("#lobbyView").classList.toggle("hidden", on); $("#stageView").classList.toggle("hidden", !on);
+  $("#stopBtn").classList.toggle("hidden", !on); $("#miniQr").classList.toggle("hidden", !on);
+  $("#newRoomBtn").classList.toggle("hidden", on);
+}
+let timerRaf = null;
+function startTimerBar(sec) {
+  cancelAnimationFrame(timerRaf);
+  const el = $("#timerBar"); if (!el) return;
+  const t0 = performance.now();
+  const tick = () => { const f = Math.max(0, 1 - (performance.now() - t0) / (sec * 1000)); const bar = $("#timerBar"); if (bar) bar.style.transform = `scaleX(${f})`; const lbl = $("#timerLbl"); if (lbl) lbl.textContent = Math.ceil(f * sec) + "s"; if (f > 0) timerRaf = requestAnimationFrame(tick); };
+  tick();
+}
+// resolves when time is up, check() becomes true, the teacher skips, or the game is stopped
+function waitPhase(sec, check = () => false) {
+  return new Promise(resolve => {
+    let done = false;
+    const finish = why => { if (done) return; done = true; clearTimeout(to); clearInterval(iv); S.skip = null; resolve(why); };
+    const to = sec ? setTimeout(() => finish("time"), sec * 1000) : null;
+    const iv = setInterval(() => { if (S.abort) finish("abort"); else if (check()) finish("done"); }, 200);
+    S.skip = () => finish("skip");
+  });
+}
+function waitClick(id = "nextBtn") {
+  return new Promise(resolve => {
+    const iv = setInterval(() => { if (S.abort) { clearInterval(iv); resolve("abort"); } }, 200);
+    const b = document.getElementById(id); if (!b) { clearInterval(iv); return resolve("none"); }
+    b.onclick = () => { clearInterval(iv); resolve("click"); };
+  });
+}
+function speedPts(ms, sec, base = 500, bonus = 500) { return Math.round(base + bonus * Math.max(0, 1 - ms / (sec * 1000))); }
+function streakMult(pid, correct) { S.streak[pid] = correct ? (S.streak[pid] || 0) + 1 : 0; return 1 + Math.min(Math.max(S.streak[pid] - 1, 0), 5) * 0.1; }
+function bar(sec, title, extra = "") {
+  return `<div class="stagebar"><span class="title">${title}</span>${extra}<span class="grow"></span><span id="timerLbl">${sec ? sec + "s" : ""}</span><button class="btn" onclick="S.skip && S.skip()">Weiter ⏭</button></div>${sec ? `<div class="timer"><i id="timerBar"></i></div>` : ""}`;
+}
+function leaderboard(gains = {}, n = 6) {
+  const sorted = S.players.slice().sort((a, b) => b.score - a.score).slice(0, n);
+  const t = S.teams ? teamTotals() : null;
+  return `${t ? `<div class="teamsbar"><div class="t-berlin">🧡 Berlin <span>${t.berlin}</span></div><div class="t-wien">💙 Wien <span>${t.wien}</span></div></div>` : ""}
+    <div class="board">${sorted.map((p, i) => `<div class="brow"><span class="r">${i + 1}.</span><span>${p.avatar}</span><span class="nm">${esc(p.name)}</span><span class="pts">${p.score}</span>${gains[p.pid] ? `<span class="plus">+${gains[p.pid]}</span>` : ""}</div>`).join("") || `<div class="empty">Keine Spieler</div>`}</div>`;
+}
+function resultView(pid, correct, pts, text) {
+  const p = S.players.find(x => x.pid === pid);
+  const rank = S.players.slice().sort((a, b) => b.score - a.score).findIndex(x => x.pid === pid) + 1;
+  return { type: "result", correct, pts, total: p ? p.score : 0, rank, of: S.players.length, text, streak: S.streak[pid] || 0 };
+}
+const waitView = (title, text = "", big = "") => ({ type: "wait", title, text, big });
+
+async function startGame(g, set) {
+  if (S.running) return;
+  if (!online().length) { toast("Noch keine Spieler online"); return; }
+  S.running = true; S.abort = false; S.streak = {};
+  showStage(true);
+  try { await GAME[g.id](set, g); }
+  catch (err) { console.error(err); toast("Fehler: " + err.message); }
+  S.running = false; S.onAnswer = null; S.onState = null;
+  if (S.abort) { view("all", waitView("Gleich geht's weiter …", "Schau auf die Tafel 👀")); showStage(false); }
+}
+function stopGame() { S.abort = true; if (S.skip) S.skip(); }
+async function finish(title) {
+  // podium
+  const sorted = S.players.slice().sort((a, b) => b.score - a.score);
+  const top = sorted.slice(0, 3);
+  const t = S.teams ? teamTotals() : null;
+  const order = [top[1], top[0], top[2]];
+  stage(`<div class="stage"><div class="stagebar"><span class="title">🏆 ${esc(title)} – Ergebnis</span><span class="grow"></span></div>
+    ${t ? `<div class="teamwin">${t.berlin === t.wien ? "🤝 Unentschieden!" : (t.berlin > t.wien ? "🧡 Team Berlin gewinnt!" : "💙 Team Wien gewinnt!")} <span style="color:var(--muted);font-size:20px">(${t.berlin} : ${t.wien})</span></div>` : ""}
+    <div class="podium">${order.map((p, i) => p ? `<div class="pod p${[2, 1, 3][i]}"><div class="av">${p.avatar}</div><div class="nm">${esc(p.name)}</div><div class="pt">${p.score} Punkte</div><div class="blk">${[2, 1, 3][i]}</div></div>` : "").join("")}</div>
+    <div class="controls"><button class="btn primary big" id="nextBtn">Zurück zur Auswahl</button></div></div>`);
+  confetti();
+  sorted.forEach((p, i) => view(p.pid, { type: "podium", rank: i + 1, of: sorted.length, score: p.score, title, top: top.map(x => `${x.avatar} ${x.name}`), team: p.team, teamWon: t ? (t.berlin === t.wien ? "draw" : (t.berlin > t.wien ? "berlin" : "wien")) : null }));
+  await waitClick();
+  showStage(false);
+  view("all", waitView("Gleich geht's weiter …", "Schau auf die Tafel 👀"));
+}
+function confetti() {
+  const box = document.createElement("div"); box.className = "confetti";
+  const cols = ["#21d4b4", "#ff7a18", "#ffc531", "#3d8bfd", "#ff4d6d", "#a66cff"];
+  for (let i = 0; i < 120; i++) { const c = document.createElement("i"); c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % cols.length]; c.style.animationDuration = 2.5 + Math.random() * 2.5 + "s"; c.style.animationDelay = Math.random() * 1.2 + "s"; box.appendChild(c); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 6500);
+}
+
+// ───────────── quiz games: Der/die/das, Verb-Duell, Richtig/falsch, Satzpuzzle ─────────────
+async function runQuiz(g, items, sec) {
+  if (!items.length) { toast("Keine passenden Wörter – andere Einstellungen wählen"); return; }
+  for (let i = 0; i < items.length && !S.abort; i++) {
+    const it = items[i], qid = uid(), answers = new Map();
+    const optColor = (o, k) => ART_COLORS[o] || COLORS[k % 4];
+    S.onAnswer = (pid, q, value, ms) => {
+      if (q !== qid || answers.has(pid)) return;
+      answers.set(pid, { value, ms });
+      const el = $("#answered"); if (el) el.textContent = `${answers.size}/${online().length} ✓`;
+    };
+    view("all", { type: it.kind, qid, prompt: it.prompt, emoji: it.emoji, sub: it.sub, tag: it.tag, options: it.options, tokens: it.tokens, duration: sec, n: i + 1, total: items.length, title: g.title });
+    const qBox = n => `<div class="q"><span class="answered" id="answered">${n}/${online().length} ✓</span>${it.tag ? `<div class="tag">${it.tag}</div>` : ""}${it.emoji ? `<div class="emoji">${it.emoji}</div>` : ""}
+      <div class="prompt">${it.kind === "order" ? "Bildet den Satz!" : esc(it.prompt)}</div>${it.sub ? `<div class="sub">${esc(it.sub)}</div>` : ""}
+      ${it.kind === "order" ? `<div class="tokens">${it.tokens.map(t => `<span class="tok">${esc(t)}</span>`).join("")}</div>` : ""}
+      <div id="revealBox"></div></div>`;
+    const optsHtml = (counts, win) => it.options ? `<div class="opts">${it.options.map((o, k) => `<div class="opt ${win ? (o === it.answer ? "win" : "dim") : ""}" style="--c:${optColor(o, k)}">${esc(o)}${counts ? `<span class="n">${counts[o] || 0}</span>` : ""}</div>`).join("")}</div>` : "";
+    stage(`<div class="stage">${bar(sec, `${g.icon} ${g.title}`, `<span>Frage ${i + 1}/${items.length}</span>`)}${qBox(0)}${optsHtml()}</div>`);
+    startTimerBar(sec);
+    await waitPhase(sec, () => answers.size >= online().length && online().length > 0);
+    closeQ(qid);
+    if (S.abort) return;
+    // scoring
+    const gains = {}, awards = [], counts = {};
+    const isRight = v => it.kind === "order" ? it.answers.includes(String(v)) : v === it.answer;
+    for (const p of S.players) {
+      const a = answers.get(p.pid);
+      if (a && it.options) counts[a.value] = (counts[a.value] || 0) + 1;
+      const ok = !!a && isRight(a.value);
+      const mult = streakMult(p.pid, ok);
+      const pts = ok ? Math.round(speedPts(a.ms, sec) * mult) : 0;
+      if (pts) { awards.push({ pid: p.pid, pts }); gains[p.pid] = pts; }
+    }
+    award(awards);
+    for (const p of S.players) {
+      const a = answers.get(p.pid);
+      view(p.pid, resultView(p.pid, !!a && isRight(a.value), gains[p.pid] || 0, a ? it.reveal : `Zu spät! ${it.reveal}`));
+    }
+    const right = [...answers.values()].filter(a => isRight(a.value)).length;
+    stage(`<div class="stage">${bar(0, `${g.icon} ${g.title}`, `<span>Frage ${i + 1}/${items.length}</span>`)}
+      <div class="split"><div>${qBox(answers.size).replace('<div id="revealBox"></div>', `<div class="reveal">${esc(it.reveal)}</div><div class="sub">${right} von ${answers.size} richtig</div>`)}${optsHtml(counts, true)}</div>
+      <div>${leaderboard(gains)}</div></div>
+      <div class="controls"><button class="btn primary big" id="nextBtn">${i + 1 < items.length ? "Nächste Frage ▶" : "Ergebnis 🏆"}</button></div></div>`);
+    if (await waitClick() === "abort") return;
+  }
+  if (!S.abort) await finish(g.title);
+}
+
+const GAME = {
+  artikel: (s, g) => runQuiz(g, C.gen.artikel(s, s.count), s.seconds),
+  verb: (s, g) => runQuiz(g, C.gen.verb(s, s.count), s.seconds),
+  tf: (s, g) => runQuiz(g, C.gen.tf(s, s.count), s.seconds),
+  puzzle: (s, g) => runQuiz(g, C.gen.puzzle(s, s.count), s.seconds),
+  snake: runSnake, bingo: runBingo, who: runWho, lie: runLie, battle: runBattle,
+};
+
+// ───────────── Wortschlange ─────────────
+function firstLetter(w) { return C.norm(w).charAt(0).replace("ä", "a").replace("ö", "o").replace("ü", "u"); }
+function lastLetter(w) { const n = C.norm(w).replace(/[^a-zäöüß]/g, ""); return (n.slice(-1) || "a").replace("ß", "s").replace("ä", "a").replace("ö", "o").replace("ü", "u"); }
+async function runSnake(s, g) {
+  let sec = s.seconds;
+  let alive = C.shuffle(online().map(p => p.pid));
+  const solo = alive.length < 2;
+  const chain = [], used = new Set(), out = [];
+  let letter = C.gen.startLetter().toLowerCase(), idx = 0;
+  const name = pid => { const p = S.players.find(x => x.pid === pid); return p ? `${p.avatar} ${esc(p.name)}` : "?"; };
+  const render = (pid, sec, msg = "") => stage(`<div class="stage">${bar(sec, `${g.icon} ${g.title}`, `<span>${alive.length} im Spiel · ${sec}s pro Zug</span>`)}
+      <div class="q"><div class="sub">Nächstes Wort beginnt mit</div><div class="bigletter">${letter.toUpperCase()}</div>
+      <div class="prompt" style="font-size:34px">${name(pid)} ist dran</div>${msg ? `<div class="sub">${msg}</div>` : ""}
+      <div class="chain">${chain.slice(-14).map(c => `<span>${esc(c.word.slice(0, -1))}<b>${esc(c.word.slice(-1))}</b></span>`).join(" → ")}</div></div>
+      <div class="alive">${S.players.filter(p => alive.includes(p.pid) || out.includes(p.pid)).map(p => `<span class="chip ${p.pid === pid ? "turn" : ""} ${out.includes(p.pid) ? "out" : ""}"><span class="av">${p.avatar}</span>${esc(p.name)}</span>`).join("")}</div>
+      <div class="controls">${chain.length ? `<button class="btn danger" id="vetoBtn">✗ „${esc(chain[chain.length - 1].word)}“ ist kein Wort</button>` : ""}</div></div>`);
+  let turns = 0, sec0 = sec;
+  while (!S.abort && alive.length > (solo ? 0 : 1)) {
+    idx = idx % alive.length;
+    const roundNo = Math.floor(turns++ / Math.max(1, alive.length));
+    const sec = Math.max(5, sec0 - roundNo);
+    const pid = alive[idx], qid = uid();
+    const ask = err => view(pid, { type: "text", qid, title: g.title, prompt: `Dein Wort mit „${letter.toUpperCase()}“`, big: letter.toUpperCase(), placeholder: `${letter.toUpperCase()}…`, duration: sec, error: err || "", single: true });
+    ask();
+    view(alive.filter(x => x !== pid).concat(out), waitView(`${S.players.find(x => x.pid === pid)?.name || "?"} ist dran`, chain.length ? `Letztes Wort: ${chain[chain.length - 1].word}` : "Los geht's!", letter.toUpperCase()));
+    render(pid, sec);
+    startTimerBar(sec);
+    const res = await new Promise(resolve => {
+      const to = setTimeout(() => resolve({ timeout: true }), sec * 1000);
+      const iv = setInterval(() => { if (S.abort) { clear(); resolve({ abort: true }); } }, 200);
+      const clear = () => { clearTimeout(to); clearInterval(iv); S.onAnswer = null; S.skip = null; };
+      S.skip = () => { clear(); resolve({ timeout: true }); };
+      const vb = $("#vetoBtn"); if (vb) vb.onclick = () => { clear(); resolve({ veto: true }); };
+      S.onAnswer = (from, q, value) => {
+        if (from !== pid || q !== qid) return;
+        const w = String(value || "").trim();
+        const n = C.norm(w);
+        if (!/^[a-zäöüß-]{2,}$/i.test(w)) return ask("Nur ein Wort, bitte – ohne Leerzeichen.");
+        if (firstLetter(w) !== letter) return ask(`Das Wort muss mit „${letter.toUpperCase()}“ anfangen.`);
+        if (used.has(n)) return ask("Das Wort gab es schon! Schnell ein anderes!");
+        clear(); resolve({ word: w });
+      };
+    });
+    closeQ(qid);
+    if (res.abort) return;
+    if (res.veto) {
+      const last = chain.pop(); used.delete(C.norm(last.word));
+      letter = chain.length ? lastLetter(chain[chain.length - 1].word) : letter;
+      if (chain.length === 0) letter = firstLetter(last.word);
+      if (alive.includes(last.pid)) { alive = alive.filter(x => x !== last.pid); out.push(last.pid); view(last.pid, waitView("Raus! 😵", `„${last.word}“ zählt leider nicht.`)); award([{ pid: last.pid, pts: -100 }]); }
+      idx = Math.max(0, alive.indexOf(pid)); if (idx < 0) idx = 0;
+      continue;
+    }
+    if (res.word) {
+      const w = C.cap(res.word.trim());
+      chain.push({ word: w, pid }); used.add(C.norm(w)); letter = lastLetter(w);
+      award([{ pid, pts: 100 }]);
+      idx++;
+    } else {
+      alive = alive.filter(x => x !== pid); out.push(pid);
+      view(pid, waitView("Raus! ⏰", "Die Zeit war um. Feuer die anderen an!"));
+    }
+  }
+  if (S.abort) return;
+  const winner = alive[0];
+  if (winner) award([{ pid: winner, pts: 500 }]);
+  stage(`<div class="stage">${bar(0, `${g.icon} ${g.title}`)}<div class="q"><div class="emoji">🐍</div>
+    <div class="prompt">${winner ? `${name(winner)} gewinnt!` : "Vorbei!"}</div><div class="sub">${chain.length} Wörter in der Schlange</div>
+    <div class="chain">${chain.map(c => `<span>${esc(c.word)}</span>`).join(" → ")}</div></div>
+    <div class="controls"><button class="btn primary big" id="nextBtn">Ergebnis 🏆</button></div></div>`);
+  if (await waitClick() === "abort") return;
+  await finish(g.title);
+}
+
+// ───────────── Bingo ─────────────
+const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+async function runBingo(s, g) {
+  const pool = C.gen.bingoPool(s, 16);
+  if (pool.length < 9) { toast("Zu wenige Wörter mit Bild – anderes Thema wählen"); return; }
+  const qid = uid(), cards = {}, winners = [];
+  const label = n => `${n.art} ${n.word}`;
+  const sendCard = (pid, extra = {}) => view(pid, { type: "bingo", qid, title: g.title, card: cards[pid].map(i => label(pool[i])), ...extra });
+  view("all", waitView("Bingo läuft", "Nächste Runde bist du dabei!", "🎱"));
+  for (const p of online()) { cards[p.pid] = C.shuffle(pool.map((_, i) => i)).slice(0, 9); sendCard(p.pid); }
+  const order = C.shuffle(pool.map((_, i) => i)), called = [];
+  const render = () => stage(`<div class="stage">${bar(s.autoSeconds || 0, `${g.icon} ${g.title}`, `<span>${called.length}/${order.length} Bilder</span>`)}
+    <div class="split"><div class="q">${called.length ? `<div class="emoji" style="font-size:180px">${pool[called[called.length - 1]].emoji}</div><div class="sub">Wer hat dieses Wort?</div>` : `<div class="prompt">Bereit? 🎱</div><div class="sub">Alle haben ihre Karte.</div>`}
+      <div class="called">${called.slice(0, -1).reverse().map(i => `<span>${pool[i].emoji}</span>`).join("")}</div></div>
+      <div><div class="h2">Bingo!</div><div class="board">${winners.map((w, i) => `<div class="brow"><span class="r">${["🥇", "🥈", "🥉"][i]}</span><span class="nm">${esc(S.players.find(p => p.pid === w)?.name || "?")}</span><span class="pts">+${[1000, 700, 500][i]}</span></div>`).join("") || `<div class="empty">Noch niemand …</div>`}</div></div></div>
+    <div class="controls"><button class="btn" id="endBingo">Auflösen</button><button class="btn primary big" id="callBtn" ${called.length >= order.length ? "disabled" : ""}>Nächstes Bild ▶</button></div></div>`);
+  S.onAnswer = (pid, q, value) => {
+    if (q !== qid || !cards[pid] || winners.includes(pid) || !value || !Array.isArray(value.marks)) return;
+    const marks = value.marks.filter(i => i >= 0 && i < 9 && called.includes(cards[pid][i]));
+    const ok = LINES.some(l => l.every(i => marks.includes(i)));
+    if (!ok) { sendCard(pid, { error: "Noch kein Bingo – prüf deine Karte! 🤔", nonce: uid() }); return; }
+    winners.push(pid);
+    const pts = [1000, 700, 500][winners.length - 1];
+    award([{ pid, pts }]);
+    sendCard(pid, { won: winners.length, pts });
+    toast(`🎉 BINGO! ${S.players.find(p => p.pid === pid)?.name}`);
+    render(); bindBingo();
+  };
+  let stop = false;
+  const bindBingo = () => { $("#callBtn").onclick = () => S.skip && S.skip(); $("#endBingo").onclick = () => { stop = true; S.skip && S.skip(); }; };
+  render(); bindBingo();
+  await waitPhase(0); // first image on click
+  while (!S.abort && !stop && called.length < order.length && winners.length < 3) {
+    called.push(order[called.length]);
+    render(); bindBingo(); startTimerBar(s.autoSeconds);
+    await waitPhase(s.autoSeconds || 0);
+  }
+  if (S.abort) return;
+  // give late claims a moment
+  if (winners.length < 3 && !stop) { toast("Letzte Chance für Bingo …"); await sleep(4000); }
+  closeQ(qid); S.onAnswer = null;
+  await finish(g.title);
+}
+
+// ───────────── Wer bin ich? ─────────────
+async function runWho(s, g) {
+  const seats = C.shuffle(online().map(p => p.pid)).slice(0, Math.max(1, s.count));
+  const words = C.gen.secretWords(s, seats.length);
+  if (!words.length) { toast("Keine passenden Wörter – anderes Thema wählen"); return; }
+  for (let r = 0; r < seats.length && !S.abort; r++) {
+    const hot = seats[r], hp = S.players.find(p => p.pid === hot), w = words[r % words.length];
+    if (!hp) continue;
+    const qid = uid(), found = new Map(), sec = s.seconds, t0 = Date.now();
+    const target = C.norm(w.word);
+    const guessers = () => online().filter(p => p.pid !== hot);
+    const ask = (pid, err) => view(pid, { type: "text", qid, title: g.title, prompt: `Was ist ${hp.name}s Wort?`, text: "Stellt Ja/Nein-Fragen und tippt eure Lösung!", placeholder: "z. B. der Apfel", duration: sec, error: err || "" });
+    view(hot, { type: "secret", title: "🔥 Du bist auf dem heißen Stuhl!", word: `${w.art} ${w.word}`, emoji: w.emoji, text: "Die anderen stellen dir Ja/Nein-Fragen. Antworte laut mit „Ja“ oder „Nein“ – nicht das Wort verraten!" });
+    for (const p of guessers()) ask(p.pid);
+    const render = () => stage(`<div class="stage">${bar(sec, `${g.icon} ${g.title}`, `<span>Runde ${r + 1}/${seats.length}</span>`)}
+      <div class="q"><div class="sub">Auf dem heißen Stuhl</div><div class="hot"><span class="av">${hp.avatar}</span>${esc(hp.name)}</div>
+      <div class="sub" style="margin-top:14px">Fragt nur mit Ja/Nein: „Kann man das essen?“ „Ist es groß?“ „Ist es ein Tier?“</div>
+      <div class="prompt" style="font-size:42px;margin-top:14px">❓ ${w.art} ${"_ ".repeat(Math.min(w.word.length, 14)).trim()}</div>
+      <div class="done">${[...found.keys()].map(pid => { const p = S.players.find(x => x.pid === pid); return p ? `<span class="chip ok"><span class="av">${p.avatar}</span>${esc(p.name)} ✓</span>` : ""; }).join("")}</div>
+      <div class="sub">${found.size} von ${guessers().length} haben es erraten</div></div></div>`);
+    render(); startTimerBar(sec);
+    S.onAnswer = (pid, q, value, ms) => {
+      if (q !== qid || pid === hot || found.has(pid)) return;
+      if (C.norm(value) === target) {
+        const pts = speedPts(Date.now() - t0, sec, 300, 700);
+        found.set(pid, pts); award([{ pid, pts }]);
+        view(pid, resultView(pid, true, pts, "Richtig! Pst – nicht verraten 🤫"));
+        render(); startTimerBar(Math.max(0, sec - (Date.now() - t0) / 1000));
+      } else ask(pid, `„${String(value).slice(0, 30)}“ ist es nicht – nochmal!`);
+    };
+    await waitPhase(sec, () => guessers().length > 0 && found.size >= guessers().length);
+    closeQ(qid); S.onAnswer = null;
+    if (S.abort) return;
+    const hotPts = Math.min(500, found.size * 100);
+    award([{ pid: hot, pts: hotPts }]);
+    view("all", waitView(`Das Wort war: ${w.art} ${w.word} ${w.emoji}`, `${found.size} haben es erraten.`, w.emoji));
+    stage(`<div class="stage">${bar(0, `${g.icon} ${g.title}`, `<span>Runde ${r + 1}/${seats.length}</span>`)}
+      <div class="split"><div class="q"><div class="emoji">${w.emoji}</div><div class="reveal">${w.art} ${w.word}</div>
+      <div class="sub">${found.size} haben es erraten · ${esc(hp.name)} bekommt +${hotPts}</div></div><div>${leaderboard(Object.fromEntries([...found, [hot, hotPts]]))}</div></div>
+      <div class="controls"><button class="btn primary big" id="nextBtn">${r + 1 < seats.length ? "Nächste Runde ▶" : "Ergebnis 🏆"}</button></div></div>`);
+    if (await waitClick() === "abort") return;
+  }
+  if (!S.abort) await finish(g.title);
+}
+
+// ───────────── Lügendetektor ─────────────
+async function runLie(s, g) {
+  const qid = uid(), subs = new Map();
+  const writers = () => online();
+  view("all", { type: "lie", qid, title: g.title, duration: s.seconds });
+  const render = () => stage(`<div class="stage">${bar(s.seconds, `${g.icon} ${g.title}`)}
+    <div class="q"><div class="emoji">🕵️</div><div class="prompt">Schreibt 2 Wahrheiten und 1 Lüge über euch!</div>
+    <div class="sub">Zum Beispiel: „Ich habe zwei Katzen.“ „Ich war schon in Japan.“ „Ich kann Klavier spielen.“</div>
+    <div class="done">${writers().map(p => `<span class="chip ${subs.has(p.pid) ? "ok" : ""}"><span class="av">${p.avatar}</span>${esc(p.name)} ${subs.has(p.pid) ? "✓" : "…"}</span>`).join("")}</div></div></div>`);
+  S.onAnswer = (pid, q, v) => {
+    if (q !== qid || !v || !Array.isArray(v.s) || v.s.length !== 3 || ![0, 1, 2].includes(v.lie)) return;
+    const st = v.s.map(x => String(x).trim().slice(0, 140)); if (st.some(x => !x)) return;
+    subs.set(pid, { s: st, lie: v.lie });
+    view(pid, waitView("Gespeichert ✓", "Warte, bis alle fertig sind …", "🤫"));
+    render();
+  };
+  S.onState = render;
+  render(); startTimerBar(s.seconds);
+  await waitPhase(s.seconds, () => writers().length > 0 && writers().every(p => subs.has(p.pid)));
+  closeQ(qid); S.onAnswer = null; S.onState = null;
+  if (S.abort) return;
+  const authors = C.shuffle([...subs.keys()]);
+  if (!authors.length) { toast("Niemand hat etwas abgegeben"); return; }
+  const L = ["A", "B", "C"];
+  for (let r = 0; r < authors.length && !S.abort; r++) {
+    const author = authors[r], ap = S.players.find(p => p.pid === author), sub = subs.get(author);
+    const order = C.shuffle([0, 1, 2]), lieId = order.indexOf(sub.lie);
+    const items = order.map((orig, i) => ({ id: i, label: L[i], text: sub.s[orig] }));
+    const vq = uid(), votes = new Map();
+    const voters = () => online().filter(p => p.pid !== author);
+    view(voters().map(p => p.pid), { type: "vote", qid: vq, title: g.title, prompt: `Was ist gelogen bei ${ap ? ap.name : "?"}?`, items, duration: s.voteSeconds });
+    view(author, waitView("Die anderen raten über dich 😏", "Pokerface!", "🃏"));
+    const stmts = (rev, counts) => `<div class="cards3">${items.map((it, i) => `<div class="stmt ${rev ? (i === lieId ? "lie" : "truth") : ""}" style="--c:${COLORS[i]}"><span class="L">${it.label}</span>${esc(it.text)}${counts ? `<span class="n">${counts[i] || 0} Stimmen</span>` : ""}</div>`).join("")}</div>`;
+    const render2 = () => stage(`<div class="stage">${bar(s.voteSeconds, `${g.icon} ${g.title}`, `<span>${r + 1}/${authors.length}</span>`)}
+      <div class="hot" style="font-size:34px"><span class="av" style="font-size:60px">${ap ? ap.avatar : ""}</span>${esc(ap ? ap.name : "")} sagt:</div>${stmts(false)}
+      <div class="sub" style="text-align:center;color:var(--muted);font-size:20px">${votes.size}/${voters().length} haben abgestimmt</div></div>`);
+    S.onAnswer = (pid, q, v, ms) => { if (q !== vq || pid === author || votes.has(pid) || ![0, 1, 2].includes(v)) return; votes.set(pid, { v, ms }); render2(); startTimerBar(Math.max(0, s.voteSeconds - ms / 1000)); };
+    render2(); startTimerBar(s.voteSeconds);
+    await waitPhase(s.voteSeconds, () => voters().length > 0 && votes.size >= voters().length);
+    closeQ(vq); S.onAnswer = null;
+    if (S.abort) return;
+    const counts = {}, gains = {}, awards = [];
+    let fooled = 0;
+    for (const [pid, { v, ms }] of votes) {
+      counts[v] = (counts[v] || 0) + 1;
+      if (v === lieId) { const pts = speedPts(ms, s.voteSeconds, 300, 200); gains[pid] = pts; awards.push({ pid, pts }); } else fooled++;
+    }
+    if (fooled) { gains[author] = fooled * 150; awards.push({ pid: author, pts: fooled * 150 }); }
+    award(awards);
+    for (const [pid, { v }] of votes) view(pid, resultView(pid, v === lieId, gains[pid] || 0, `Die Lüge war ${L[lieId]}: „${items[lieId].text}“`));
+    view(author, resultView(author, fooled > 0, gains[author] || 0, fooled ? `Du hast ${fooled} reingelegt! 😎` : "Alle haben dich durchschaut 😅"));
+    stage(`<div class="stage">${bar(0, `${g.icon} ${g.title}`, `<span>${r + 1}/${authors.length}</span>`)}
+      <div class="hot" style="font-size:34px"><span class="av" style="font-size:60px">${ap ? ap.avatar : ""}</span>${esc(ap ? ap.name : "")}: die Lüge war ${L[lieId]}!</div>${stmts(true, counts)}
+      ${fooled ? `<div class="sub" style="text-align:center;font-size:20px;color:var(--muted)">${fooled} reingelegt → +${fooled * 150} für ${esc(ap ? ap.name : "")}</div>` : ""}
+      <div class="controls"><button class="btn primary big" id="nextBtn">${r + 1 < authors.length ? "Nächste Person ▶" : "Ergebnis 🏆"}</button></div></div>`);
+    if (await waitClick() === "abort") return;
+  }
+  if (!S.abort) await finish(g.title);
+}
+
+// ───────────── Satzbau-Battle ─────────────
+async function runBattle(s, g) {
+  for (let r = 0; r < s.count && !S.abort; r++) {
+    const words = C.gen.triple(s), qid = uid(), subs = new Map();
+    view("all", { type: "text", qid, title: g.title, prompt: "Schreib einen Satz mit allen drei Wörtern:", chips: words, multiline: true, placeholder: "Dein Satz …", duration: s.seconds, once: true });
+    const render = () => stage(`<div class="stage">${bar(s.seconds, `${g.icon} ${g.title}`, `<span>Runde ${r + 1}/${s.count}</span>`)}
+      <div class="q"><div class="sub">Ein Satz mit allen drei Wörtern</div><div class="wordchips" style="margin-top:14px">${words.map(w => `<span>${esc(w)}</span>`).join("")}</div>
+      <div class="done">${online().map(p => `<span class="chip ${subs.has(p.pid) ? "ok" : ""}"><span class="av">${p.avatar}</span>${esc(p.name)} ${subs.has(p.pid) ? "✓" : "…"}</span>`).join("")}</div></div></div>`);
+    S.onAnswer = (pid, q, v) => {
+      if (q !== qid || subs.has(pid)) return;
+      const t = String(v || "").replace(/\s+/g, " ").trim().slice(0, 200); if (!t) return;
+      subs.set(pid, t); view(pid, waitView("Abgegeben ✓", t, "✍️")); render();
+    };
+    S.onState = render;
+    render(); startTimerBar(s.seconds);
+    await waitPhase(s.seconds, () => online().length > 0 && online().every(p => subs.has(p.pid)));
+    closeQ(qid); S.onAnswer = null; S.onState = null;
+    if (S.abort) return;
+    const entries = C.shuffle([...subs].map(([pid, text]) => ({ pid, text }))).map((e, i) => ({ ...e, id: i, bad: false, votes: 0 }));
+    if (!entries.length) { toast("Keine Sätze abgegeben"); continue; }
+    const usesAll = t => { const n = t.toLowerCase(); return words.every(w => n.includes(w.toLowerCase().slice(0, Math.max(3, w.length - 2)))); };
+    const vq = uid(), votes = new Map();
+    if (entries.length > 1) {
+      for (const p of online()) {
+        const own = entries.find(e => e.pid === p.pid);
+        view(p.pid, { type: "vote", qid: vq, title: g.title, prompt: "Welcher Satz ist am besten?", items: entries.filter(e => e !== own).map(e => ({ id: e.id, label: String(e.id + 1), text: e.text })), duration: s.voteSeconds });
+      }
+    }
+    const list = (rev) => `<div class="sentences">${entries.map(e => `<button class="sent ${e.bad ? "bad" : ""} ${rev && e.best ? "best" : ""}" data-sent="${e.id}"><span class="num">${e.id + 1}</span><span class="txt">${esc(e.text)}</span>
+      <span class="meta">${usesAll(e.text) ? "" : "⚠️ Wort fehlt? · "}${rev ? `${e.votes} 👍 · ${esc(S.players.find(p => p.pid === e.pid)?.name || "")}` : (e.bad ? "❌ Fehler" : "")}</span></button>`).join("")}</div>`;
+    const render2 = () => { stage(`<div class="stage">${bar(entries.length > 1 ? s.voteSeconds : 0, `${g.icon} ${g.title}`, `<span>Abstimmung · Runde ${r + 1}/${s.count}</span>`)}
+      <div class="wordchips">${words.map(w => `<span style="font-size:26px;padding:6px 16px">${esc(w)}</span>`).join("")}</div>
+      <div class="sub" style="text-align:center;color:var(--muted)">Tippe auf einen Satz, um ihn als fehlerhaft zu markieren ❌ · ${votes.size}/${online().length} Stimmen</div>${list(false)}</div>`);
+      $("#stageView .sentences").onclick = e => { const b = e.target.closest("[data-sent]"); if (!b) return; const en = entries[+b.dataset.sent]; en.bad = !en.bad; render2(); }; };
+    S.onAnswer = (pid, q, v) => { if (q !== vq || votes.has(pid)) return; const en = entries.find(e => e.id === v); if (!en || en.pid === pid) return; votes.set(pid, v); const lbl = document.querySelector(".sub"); render2(); };
+    render2(); if (entries.length > 1) startTimerBar(s.voteSeconds);
+    await waitPhase(entries.length > 1 ? s.voteSeconds : 0, () => entries.length > 1 && votes.size >= online().length);
+    closeQ(vq); S.onAnswer = null;
+    if (S.abort) return;
+    for (const v of votes.values()) entries[v].votes++;
+    const max = Math.max(0, ...entries.filter(e => !e.bad).map(e => e.votes));
+    const gains = {}, awards = [];
+    for (const e of entries) {
+      e.best = !e.bad && max > 0 && e.votes === max;
+      const pts = e.bad ? 0 : 100 + e.votes * 200 + (e.best ? 300 : 0);
+      if (pts) { gains[e.pid] = pts; awards.push({ pid: e.pid, pts }); }
+    }
+    award(awards);
+    for (const e of entries) view(e.pid, resultView(e.pid, !e.bad && e.votes > 0, gains[e.pid] || 0, e.bad ? "Dein Satz hatte einen Fehler – nächstes Mal! 💪" : `${e.votes} Stimme(n) für deinen Satz${e.best ? " – bester Satz! 👑" : ""}`));
+    stage(`<div class="stage">${bar(0, `${g.icon} ${g.title}`, `<span>Runde ${r + 1}/${s.count}</span>`)}${list(true)}
+      <div class="controls"><button class="btn primary big" id="nextBtn">${r + 1 < s.count ? "Nächste Runde ▶" : "Ergebnis 🏆"}</button></div></div>`);
+    if (await waitClick() === "abort") return;
+  }
+  if (!S.abort) await finish(g.title);
+}
+
+// ───────────── boot ─────────────
+renderCatalogue();
+(function boot() {
+  const saved = store.get();
+  if (saved && saved.code && Date.now() - saved.ts < 3.5 * 3600 * 1000) { S.code = saved.code; S.token = saved.token; connect(); }
+  else newRoom();
+})();
+</script>
+</body>
+</html>

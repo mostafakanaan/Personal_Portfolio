@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1220">
+<title>Spielen · Deutsch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a18'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E🎮%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b1220;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);--ink:#eef3f8;--muted:#93a1b5;
+    --teal:#21d4b4;--orange:#ff7a18;--red:#ff4d6d;--blue:#3d8bfd;--green:#2fbf71;--yellow:#ffc531;--purple:#a66cff;--berlin:#ff7a18;--wien:#3d8bfd}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%;background:var(--bg)}
+  body{font-family:"Space Grotesk",system-ui,sans-serif;color:var(--ink);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+    background:radial-gradient(600px 400px at 100% 0%,rgba(33,212,180,.14),transparent 60%),radial-gradient(500px 400px at 0% 100%,rgba(255,122,24,.1),transparent 60%),var(--bg);
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  button,input,textarea{font:inherit;color:inherit}
+  header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  header .me{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+  header .me .av{font-size:24px}
+  header .me .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header .grow{flex:1}
+  header .score{background:var(--card2);border-radius:99px;padding:5px 12px;font-weight:700}
+  header .team{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px}
+  .team.berlin{background:color-mix(in srgb,var(--berlin) 25%,transparent);color:#ffc49b}.team.wien{background:color-mix(in srgb,var(--wien) 25%,transparent);color:#a9c9ff}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--red)} .dot.on{background:var(--green)}
+  main{flex:1;display:flex;flex-direction:column;padding:18px 16px 22px;gap:14px;max-width:560px;width:100%;margin:0 auto}
+  .center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px}
+  h1{font-size:28px;letter-spacing:-.02em}
+  .muted{color:var(--muted)}
+  .big{font-size:84px;line-height:1}
+  .logo{width:64px;height:64px;border-radius:18px;background:var(--orange);display:grid;place-items:center;font-size:34px;margin-bottom:6px}
+  .input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:20px;outline:none}
+  .input:focus{border-color:var(--teal)}
+  .input.code{text-align:center;font-size:34px;letter-spacing:.3em;font-weight:700}
+  textarea.input{min-height:120px;resize:none;font-size:18px}
+  .btn{width:100%;border:0;border-radius:14px;padding:16px;font-size:20px;font-weight:700;background:var(--teal);color:#062019;cursor:pointer}
+  .btn:disabled{opacity:.4}
+  .btn.ghost{background:var(--card2);color:var(--ink)}
+  .err{color:#ffb3c0;font-weight:600;min-height:1.2em}
+  .teams{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .teams button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:16px;font-weight:700;font-size:18px}
+  .teams button.on.berlin{border-color:var(--berlin);background:color-mix(in srgb,var(--berlin) 20%,transparent)}
+  .teams button.on.wien{border-color:var(--wien);background:color-mix(in srgb,var(--wien) 20%,transparent)}
+  .qhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+  .tbar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+  .tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--orange));transform-origin:left}
+  .prompt{font-size:30px;font-weight:700;text-align:center;letter-spacing:-.01em}
+  .emoji{font-size:72px;text-align:center;line-height:1.1}
+  .sub{text-align:center;color:var(--muted);font-size:18px}
+  .tag{align-self:center;padding:4px 12px;border-radius:99px;background:rgba(33,212,180,.14);color:var(--teal);font-weight:600;font-size:14px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:220px}
+  .opts.one{grid-template-columns:1fr}
+  .opt{border:0;border-radius:18px;background:var(--c);color:#fff;font-size:26px;font-weight:700;padding:14px;min-height:96px;cursor:pointer;transition:transform .1s;word-break:break-word}
+  .opt:active{transform:scale(.97)}
+  .opts.three{grid-template-columns:1fr}
+  .opts.three .opt{min-height:80px;font-size:34px}
+  .sent{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .built{min-height:76px;border:2px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .tok{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 14px;font-size:19px;font-weight:600;cursor:pointer}
+  .built .tok{background:rgba(33,212,180,.18);border-color:var(--teal)}
+  .tok.used{visibility:hidden}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .chips span{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;font-size:20px}
+  .vote{display:flex;flex-direction:column;gap:10px}
+  .vote button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:16px;font-size:18px;cursor:pointer}
+  .vote button .L{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--c);color:#fff;font-weight:700}
+  .vote button.on{border-color:var(--teal);background:rgba(33,212,180,.14)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .cell{aspect-ratio:1;border:2px solid var(--line);background:var(--card);border-radius:14px;display:grid;place-items:center;text-align:center;padding:6px;font-size:15px;font-weight:600;cursor:pointer;word-break:break-word;line-height:1.2}
+  .cell small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+  .cell.on{background:var(--orange);border-color:var(--orange);color:#1d0d00}
+  .cell.on small{color:#4a2300}
+  .bingo{background:linear-gradient(135deg,var(--orange),#ff4d6d);color:#fff}
+  .lie label{display:block;font-size:14px;color:var(--muted);margin:8px 0 4px}
+  .lierow{display:flex;gap:8px;align-items:center}
+  .lierow .input{font-size:17px;padding:12px}
+  .lierow button{flex:none;width:64px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
+  .lierow button.on{border-color:var(--red);background:rgba(255,77,109,.2);color:#ffb3c0}
+  .res{border-radius:24px;padding:30px 20px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+  .res.ok{background:linear-gradient(160deg,rgba(47,191,113,.35),rgba(47,191,113,.1))}
+  .res.no{background:linear-gradient(160deg,rgba(255,77,109,.3),rgba(255,77,109,.08))}
+  .res .pts{font-size:44px;font-weight:700}
+  .res .streak{background:rgba(255,197,49,.2);color:var(--yellow);border-radius:99px;padding:4px 12px;font-weight:700}
+  .rank{font-size:18px;color:var(--muted)}
+  .secret{background:linear-gradient(160deg,rgba(255,122,24,.3),rgba(255,77,109,.15));border-radius:24px;padding:26px;text-align:center}
+  .secret .w{font-size:40px;font-weight:700;margin:10px 0}
+  .medal{font-size:96px}
+  .sentok{color:var(--teal);font-weight:600;text-align:center}
+  .pulse{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.08)}}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header id="hdr" class="hidden">
+  <div class="me"><span class="av" id="hAv"></span><span class="nm" id="hName"></span><span class="team hidden" id="hTeam"></span></div>
+  <span class="grow"></span><span class="dot" id="hDot" title="Verbindung"></span><span class="score" id="hScore">0</span>
+</header>
+<main id="app"></main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const COLORS = ["var(--blue)", "var(--red)", "var(--green)", "var(--purple)"];
+const ART_COLORS = { der: "var(--blue)", die: "var(--red)", das: "var(--green)", richtig: "var(--green)", falsch: "var(--red)" };
+const P = { code: null, ws: null, me: null, view: null, answered: {}, timer: null, retry: 0, teams: false, chosenTeam: null };
+const app = $("#app");
+
+const sess = {
+  get(code) { try { return JSON.parse(localStorage.getItem("play.s." + code) || "null"); } catch { return null; } },
+  set(code, v) { try { localStorage.setItem("play.s." + code, JSON.stringify(v)); localStorage.setItem("play.name", v.name || ""); } catch {} },
+  name() { try { return localStorage.getItem("play.name") || ""; } catch { return ""; } },
+};
+
+// ── start: code from URL or ask for it ──
+const m = location.pathname.match(/\/play\/(\d{4})$/);
+if (m) { P.code = m[1]; connect(); } else askCode();
+
+function askCode(err = "") {
+  app.innerHTML = `<div class="center"><div class="logo">🎮</div><h1>Spiel beitreten</h1><p class="muted">Gib den Code von der Tafel ein</p>
+    <input class="input code" id="code" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off"><div class="err">${esc(err)}</div>
+    <button class="btn" id="go">Weiter</button>
+    <p class="muted" style="margin-top:24px;font-size:14px">Lehrer? <a href="/play/host" style="color:var(--teal)">Spiel starten →</a></p></div>`;
+  const go = () => { const c = $("#code").value.trim(); if (!/^\d{4}$/.test(c)) return askCode("Der Code hat 4 Ziffern."); history.replaceState(null, "", "/play/" + c); P.code = c; connect(); };
+  $("#go").onclick = go; $("#code").onkeydown = e => { if (e.key === "Enter") go(); };
+  $("#code").focus();
+}
+
+function connect() {
+  if (P.ws) { try { P.ws.onclose = null; P.ws.close(); } catch {} }
+  const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/play/ws/${P.code}`);
+  P.ws = ws;
+  ws.onopen = () => { P.retry = 0; const s = sess.get(P.code); ws.send(JSON.stringify({ t: "hello", role: "player", pid: s?.pid, ptok: s?.ptok })); $("#hDot").classList.add("on"); };
+  ws.onmessage = e => handle(JSON.parse(e.data));
+  ws.onclose = ev => {
+    $("#hDot").classList.remove("on");
+    if (P.dead) return;
+    if (!P.me && P.retry > 2) return askCode("Diesen Raum gibt es nicht (mehr).");
+    P.retry++; setTimeout(() => { if (P.ws === ws) connect(); }, Math.min(5000, 800 * P.retry));
+  };
+}
+setInterval(() => { if (P.ws && P.ws.readyState === 1) P.ws.send(JSON.stringify({ t: "ping" })); }, 25000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && P.code && (!P.ws || P.ws.readyState > 1)) connect(); });
+function send(o) { if (P.ws && P.ws.readyState === 1) P.ws.send(JSON.stringify(o)); }
+function answer(qid, value) { send({ t: "answer", qid, value }); }
+
+function handle(m) {
+  switch (m.t) {
+    case "need-name": P.teams = m.teams; askName(); break;
+    case "me":
+      P.me = { ...(P.me || {}), ...m };
+      if (m.ptok) sess.set(P.code, { pid: m.pid, ptok: m.ptok, name: m.name });
+      P.teams = m.teams;
+      renderHeader();
+      if (!P.view) render({ type: "wait", title: "Du bist dabei! 🎉", text: "Schau auf die Tafel – gleich geht's los.", big: m.avatar });
+      break;
+    case "view": P.view = m.view; render(m.view); break;
+    case "score": if (P.me) { P.me.score = m.score; renderHeader(); } break;
+    case "kicked": P.dead = true; app.innerHTML = `<div class="center"><div class="big">👋</div><h1>Du wurdest entfernt</h1></div>`; break;
+    case "ended": P.dead = true; app.innerHTML = `<div class="center"><div class="big">🏁</div><h1>Das Spiel ist vorbei</h1><p class="muted">Danke fürs Mitspielen!</p><a class="btn" style="text-decoration:none;margin-top:10px" href="/play">Neues Spiel</a></div>`; break;
+    case "error":
+      if (m.code === "name") askName("Bitte einen Namen eingeben.");
+      if (m.code === "full") app.innerHTML = `<div class="center"><div class="big">😕</div><h1>Das Spiel ist voll</h1></div>`;
+      break;
+  }
+}
+
+function askName(err = "") {
+  app.innerHTML = `<div class="center"><div class="logo">🎮</div><h1>Wie heißt du?</h1><p class="muted">Raum ${esc(P.code)}</p>
+    <input class="input" id="name" maxlength="18" placeholder="Dein Name" autocomplete="nickname" value="${esc(sess.name())}">
+    ${P.teams ? `<p class="muted" style="margin-top:6px">Wähle dein Team</p><div class="teams"><button class="berlin" data-team="berlin">🧡 Berlin</button><button class="wien" data-team="wien">💙 Wien</button></div>` : ""}
+    <div class="err">${esc(err)}</div><button class="btn" id="join">Mitspielen</button></div>`;
+  app.querySelectorAll("[data-team]").forEach(b => b.onclick = () => { P.chosenTeam = b.dataset.team; app.querySelectorAll("[data-team]").forEach(x => x.classList.toggle("on", x === b)); });
+  const go = () => { const n = $("#name").value.trim(); if (!n) return askName("Bitte einen Namen eingeben."); send({ t: "join", name: n, team: P.chosenTeam }); };
+  $("#join").onclick = go; $("#name").onkeydown = e => { if (e.key === "Enter") go(); };
+  $("#name").focus();
+}
+
+function renderHeader() {
+  if (!P.me) return;
+  $("#hdr").classList.remove("hidden");
+  $("#hAv").textContent = P.me.avatar; $("#hName").textContent = P.me.name; $("#hScore").textContent = P.me.score ?? 0;
+  const t = $("#hTeam");
+  t.classList.toggle("hidden", !P.me.team);
+  if (P.me.team) { t.className = "team " + P.me.team; t.textContent = P.me.team === "berlin" ? "Berlin" : "Wien"; }
+}
+
+// ── countdown ──
+function countdown(sec, key) {
+  clearInterval(P.timer);
+  const bar = $("#tb"), lbl = $("#tl"); if (!sec || !bar) return;
+  const startKey = "t0." + key;
+  let t0 = P[startKey] || (P[startKey] = Date.now());
+  const tick = () => { const f = Math.max(0, 1 - (Date.now() - t0) / (sec * 1000)); bar.style.transform = `scaleX(${f})`; if (lbl) lbl.textContent = Math.ceil(f * sec) + "s"; if (!f) clearInterval(P.timer); };
+  tick(); P.timer = setInterval(tick, 200);
+}
+const head = v => `<div class="qhead"><span>${esc(v.title || "")}${v.n ? ` · ${v.n}/${v.total}` : ""}</span><span id="tl"></span></div>${v.duration ? `<div class="tbar"><i id="tb"></i></div>` : ""}`;
+const sentMsg = (txt = "Antwort gesendet ✓") => `<div class="center"><div class="big pulse">⏳</div><h1>${txt}</h1><p class="muted">Warte auf die anderen …</p></div>`;
+
+// ── views ──
+function render(v) {
+  clearInterval(P.timer);
+  if (!v) return;
+  if (navigator.vibrate && ["choice", "tf", "order", "vote", "text", "lie", "secret"].includes(v.type)) try { navigator.vibrate(25); } catch {}
+  const R = RENDER[v.type] || RENDER.wait;
+  R(v);
+}
+const RENDER = {
+  wait(v) {
+    app.innerHTML = `<div class="center">${v.big ? `<div class="big">${esc(v.big)}</div>` : ""}<h1>${esc(v.title || "Warte …")}</h1>${v.text ? `<p class="muted" style="font-size:18px">${esc(v.text)}</p>` : ""}</div>`;
+  },
+  choice(v) {
+    if (P.answered[v.qid]) return app.innerHTML = sentMsg();
+    const three = v.options.length === 3 && v.options.every(o => ART_COLORS[o]);
+    app.innerHTML = `${head(v)}${v.tag ? `<span class="tag">${esc(v.tag)}</span>` : ""}${v.emoji ? `<div class="emoji">${v.emoji}</div>` : ""}
+      <div class="prompt">${esc(v.prompt)}</div>${v.sub ? `<div class="sub">${esc(v.sub)}</div>` : ""}
+      <div class="opts ${three ? "three" : ""}">${v.options.map((o, i) => `<button class="opt" style="--c:${ART_COLORS[o] || COLORS[i % 4]}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    app.querySelectorAll(".opt").forEach(b => b.onclick = () => { P.answered[v.qid] = 1; answer(v.qid, b.dataset.o); app.innerHTML = sentMsg(); });
+    countdown(v.duration, v.qid);
+  },
+  tf(v) { RENDER.choice({ ...v, options: ["richtig", "falsch"] }); },
+  order(v) {
+    if (P.answered[v.qid]) return app.innerHTML = sentMsg();
+    const picked = [];
+    const draw = () => {
+      app.innerHTML = `${head(v)}<div class="prompt" style="font-size:24px">Bilde den Satz</div>
+        <div class="built" id="built">${picked.map((i, k) => `<button class="tok" data-k="${k}">${esc(v.tokens[i])}</button>`).join("") || `<span class="muted" style="padding:10px">Tippe die Wörter in der richtigen Reihenfolge</span>`}</div>
+        <div class="pool">${v.tokens.map((t, i) => `<button class="tok ${picked.includes(i) ? "used" : ""}" data-i="${i}">${esc(t)}</button>`).join("")}</div>
+        <button class="btn" id="done" ${picked.length === v.tokens.length ? "" : "disabled"}>Fertig ✓</button>`;
+      app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (!picked.includes(i)) { picked.push(i); draw(); } });
+      app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { picked.splice(+b.dataset.k, 1); draw(); });
+      $("#done").onclick = () => { P.answered[v.qid] = 1; answer(v.qid, picked.map(i => v.tokens[i]).join(" ")); app.innerHTML = sentMsg(); };
+      countdown(v.duration, v.qid);
+    };
+    draw();
+  },
+  text(v) {
+    if (v.once && P.answered[v.qid]) return app.innerHTML = sentMsg("Abgegeben ✓");
+    const prev = P["draft." + v.qid] || "";
+    app.innerHTML = `${head(v)}${v.big ? `<div class="big" style="text-align:center;color:var(--orange)">${esc(v.big)}</div>` : ""}
+      <div class="prompt" style="font-size:24px">${esc(v.prompt)}</div>${v.text ? `<div class="sub">${esc(v.text)}</div>` : ""}
+      ${v.chips ? `<div class="chips">${v.chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
+      ${v.multiline ? `<textarea class="input" id="tx" maxlength="200" placeholder="${esc(v.placeholder || "")}">${esc(prev)}</textarea>`
+        : `<input class="input" id="tx" maxlength="40" autocomplete="off" autocapitalize="${v.single ? "words" : "none"}" spellcheck="false" placeholder="${esc(v.placeholder || "")}" value="">`}
+      <div class="err">${esc(v.error || "")}</div><button class="btn" id="send">Senden</button>`;
+    const tx = $("#tx");
+    tx.oninput = () => { P["draft." + v.qid] = tx.value; };
+    const go = () => { const val = tx.value.trim(); if (!val) return; if (v.once) P.answered[v.qid] = 1; answer(v.qid, val); if (v.once) app.innerHTML = sentMsg("Abgegeben ✓"); else { $("#send").disabled = true; $("#send").textContent = "Gesendet …"; } };
+    $("#send").onclick = go;
+    if (!v.multiline) tx.onkeydown = e => { if (e.key === "Enter") go(); };
+    setTimeout(() => tx.focus(), 50);
+    countdown(v.duration, v.qid);
+  },
+  lie(v) {
+    if (P.answered[v.qid]) return app.innerHTML = sentMsg("Gespeichert ✓");
+    const d = P["lie." + v.qid] || { s: ["", "", ""], lie: null };
+    app.innerHTML = `${head(v)}<div class="prompt" style="font-size:24px">2 Wahrheiten, 1 Lüge 🕵️</div>
+      <div class="sub" style="font-size:15px">Schreib drei Sätze über dich. Markiere die Lüge.</div>
+      <div class="lie">${[0, 1, 2].map(i => `<label>Satz ${i + 1}</label><div class="lierow"><input class="input" data-s="${i}" maxlength="140" value="${esc(d.s[i])}" placeholder="${["Ich habe einen Bruder.", "Ich war schon in Paris.", "Ich kann Gitarre spielen."][i]}"><button data-l="${i}" class="${d.lie === i ? "on" : ""}">Lüge</button></div>`).join("")}</div>
+      <div class="err" id="lerr"></div><button class="btn" id="send">Abgeben</button>`;
+    app.querySelectorAll("[data-s]").forEach(inp => inp.oninput = () => { d.s[+inp.dataset.s] = inp.value; P["lie." + v.qid] = d; });
+    app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { d.lie = +b.dataset.l; P["lie." + v.qid] = d; app.querySelectorAll("[data-l]").forEach(x => x.classList.toggle("on", x === b)); });
+    $("#send").onclick = () => {
+      if (d.s.some(x => !x.trim())) return $("#lerr").textContent = "Bitte alle drei Sätze ausfüllen.";
+      if (d.lie === null) return $("#lerr").textContent = "Welcher Satz ist die Lüge? Tippe auf „Lüge“.";
+      P.answered[v.qid] = 1; answer(v.qid, { s: d.s.map(x => x.trim()), lie: d.lie }); app.innerHTML = sentMsg("Gespeichert ✓");
+    };
+    countdown(v.duration, v.qid);
+  },
+  vote(v) {
+    if (P.answered[v.qid]) return app.innerHTML = sentMsg("Stimme abgegeben ✓");
+    app.innerHTML = `${head(v)}<div class="prompt" style="font-size:24px">${esc(v.prompt)}</div>
+      <div class="vote">${v.items.map((it, i) => `<button data-id="${it.id}" style="--c:${COLORS[i % 4]}"><span class="L">${esc(it.label || i + 1)}</span><span>${esc(it.text)}</span></button>`).join("")}</div>`;
+    app.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { P.answered[v.qid] = 1; answer(v.qid, +b.dataset.id); app.innerHTML = sentMsg("Stimme abgegeben ✓"); });
+    countdown(v.duration, v.qid);
+  },
+  bingo(v) {
+    const key = "bingo." + v.qid;
+    let marks; try { marks = JSON.parse(localStorage.getItem(key) || "[]"); } catch { marks = []; }
+    const save = () => { try { localStorage.setItem(key, JSON.stringify(marks)); } catch {} };
+    const lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+    const draw = () => {
+      const hasLine = lines.some(l => l.every(i => marks.includes(i)));
+      app.innerHTML = `${head(v)}${v.won ? `<div class="res ok"><div class="medal">${["🥇", "🥈", "🥉"][v.won - 1] || "🎉"}</div><h1>BINGO!</h1><div class="pts">+${v.pts}</div></div>` : `<div class="prompt" style="font-size:22px">Schau auf die Tafel und markiere das Wort!</div>`}
+        <div class="grid3">${v.card.map((w, i) => { const [a, ...rest] = w.split(" "); return `<button class="cell ${marks.includes(i) ? "on" : ""}" data-c="${i}"><span><small>${esc(a)}</small>${esc(rest.join(" "))}</span></button>`; }).join("")}</div>
+        <div class="err">${esc(v.error || "")}</div>
+        ${v.won ? "" : `<button class="btn bingo" id="bingo" ${hasLine ? "" : "disabled"}>BINGO! 🎉</button>`}`;
+      app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { if (v.won) return; const i = +b.dataset.c; marks = marks.includes(i) ? marks.filter(x => x !== i) : marks.concat(i); save(); v.error = ""; draw(); });
+      const bb = $("#bingo"); if (bb) bb.onclick = () => { answer(v.qid, { marks }); bb.disabled = true; bb.textContent = "Wird geprüft …"; };
+    };
+    draw();
+  },
+  secret(v) {
+    app.innerHTML = `<div class="center"><div class="secret"><div style="font-size:20px;font-weight:700">${esc(v.title)}</div>
+      <div class="big" style="margin-top:10px">${v.emoji || "🤫"}</div><div class="w">${esc(v.word)}</div><p style="font-size:16px">${esc(v.text)}</p></div>
+      <p class="muted">Zeig dein Handy niemandem! 🙈</p></div>`;
+  },
+  result(v) {
+    app.innerHTML = `<div class="center"><div class="res ${v.correct ? "ok" : "no"}" style="width:100%">
+      <div class="big">${v.correct ? "🎉" : "😬"}</div><h1>${v.correct ? "Richtig!" : (v.pts ? "Gut gemacht!" : "Leider nicht")}</h1>
+      ${v.pts ? `<div class="pts">+${v.pts}</div>` : ""}
+      ${v.streak >= 2 ? `<div class="streak">🔥 ${v.streak} in Folge</div>` : ""}
+      ${v.text ? `<p style="font-size:20px;margin-top:6px">${esc(v.text)}</p>` : ""}</div>
+      <div class="rank">Platz ${v.rank} von ${v.of} · ${v.total} Punkte</div></div>`;
+  },
+  podium(v) {
+    const medal = ["🥇", "🥈", "🥉"][v.rank - 1] || "⭐";
+    app.innerHTML = `<div class="center"><div class="medal">${medal}</div><h1>Platz ${v.rank} von ${v.of}</h1>
+      <div class="res ok" style="width:100%;padding:18px"><div class="pts">${v.score} Punkte</div></div>
+      ${v.teamWon ? `<p style="font-size:20px;font-weight:700">${v.teamWon === "draw" ? "🤝 Unentschieden!" : (v.teamWon === v.team ? "🏆 Dein Team hat gewonnen!" : (v.teamWon === "berlin" ? "🧡 Team Berlin gewinnt" : "💙 Team Wien gewinnt"))}</p>` : ""}
+      <p class="muted">${esc(v.title)} – Top 3:</p><div style="font-size:18px;line-height:1.7">${(v.top || []).map((t, i) => `${["🥇", "🥈", "🥉"][i]} ${esc(t)}`).join("<br>")}</div></div>`;
+  },
+};
+</script>
+</body>
+</html>
