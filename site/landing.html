@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deutsch lernen</title>
+<meta name="description" content="Deutsch lernen und spielen – Aufgaben von A1 bis B2 und Spiele für die Klasse.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2321d4b4'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%230b1220'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0f1a2e; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+    --ink:#eef3f8; --muted:#93a1b5; --teal:#21d4b4; --orange:#ff7a18;
+    --font:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  [dir=rtl]{ --font:"Vazirmatn","Space Grotesk",system-ui,sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{font-family:var(--font);color:var(--ink);min-height:100vh;line-height:1.5;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(33,212,180,.16), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(255,122,24,.10), transparent 60%),
+      var(--bg);
+    padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 32px)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:44px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+  .logo{width:36px;height:36px;border-radius:11px;background:var(--teal);color:var(--bg);display:grid;place-items:center;font:700 19px Georgia,serif}
+  .lang{position:relative}
+  .lang-btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:8px 12px;display:flex;align-items:center;gap:8px;cursor:pointer}
+  .lang-btn svg{opacity:.7}
+  .lang-menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);background:#121c30;border:1px solid var(--line);
+    border-radius:14px;padding:6px;min-width:170px;box-shadow:0 20px 50px rgba(0,0,0,.45);display:none;z-index:10}
+  .lang-menu.open{display:block}
+  .lang-menu button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;
+    padding:10px 12px;border-radius:9px;cursor:pointer;font-family:"Vazirmatn","Space Grotesk",system-ui,sans-serif}
+  .lang-menu button:hover,.lang-menu button:focus-visible{background:rgba(255,255,255,.06)}
+  .lang-menu button[aria-current=true]{color:var(--teal)}
+  .lang-menu small{color:var(--muted);font-family:var(--font);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+
+  /* hero */
+  .hero{text-align:center;margin-bottom:34px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--teal);background:rgba(33,212,180,.09);
+    border:1px solid rgba(33,212,180,.25);padding:5px 12px;border-radius:99px;margin-bottom:18px}
+  h1{font-size:clamp(38px,9vw,64px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+  h1 .accent{background:linear-gradient(90deg,var(--teal),#7cf0d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:clamp(15px,3.8vw,18px);max-width:560px;margin:14px auto 0}
+
+  /* choices */
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:46px}
+  .choice{position:relative;display:flex;flex-direction:column;gap:10px;padding:26px 24px;border-radius:22px;
+    background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,background .2s;min-height:210px}
+  .choice::before{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;
+    background:var(--glow);opacity:.22;filter:blur(30px);transition:opacity .2s}
+  [dir=rtl] .choice::before{inset:auto auto -60px -40px}
+  .choice:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent);background:rgba(255,255,255,.06)}
+  .choice:hover::before{opacity:.38}
+  .choice.learn{--c:var(--teal);--glow:var(--teal)}
+  .choice.play{--c:var(--orange);--glow:var(--orange)}
+  .c-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;
+    background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+  .c-title{font-size:26px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .badge{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--orange);
+    background:rgba(255,122,24,.12);border:1px solid rgba(255,122,24,.3);padding:2px 8px;border-radius:99px}
+  .c-desc{color:var(--muted);font-size:15px;flex:1}
+  .c-go{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--c)}
+  [dir=rtl] .c-go svg{transform:scaleX(-1)}
+  .choice.soon{cursor:default}
+  .choice.soon:hover{transform:none}
+
+  /* info */
+  .section-h{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 4px 14px}
+  .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:40px}
+  .lvl{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+  .lvl b{display:block;font-size:22px;letter-spacing:-.02em;color:var(--lc)}
+  .lvl span{color:var(--muted);font-size:13.5px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px}
+  .step{padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+  .step .n{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px;
+    background:rgba(33,212,180,.12);color:var(--teal);margin-bottom:12px}
+  .step h3{font-size:16px;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:14px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding-top:8px}
+  footer .dot{opacity:.5;margin:0 6px}
+
+  @media (max-width:640px){
+    .top{margin-bottom:30px}
+    .choices{grid-template-columns:1fr}
+    .choice{min-height:0;padding:22px 20px}
+    .levels{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><span class="logo">D</span><span data-t="brand"></span></a>
+    <div class="lang">
+      <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span id="langName"></span>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox"></div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">🇩🇪 <span data-t="eyebrow"></span></div>
+    <h1><span data-t="h1a"></span> <span class="accent" data-t="h1b"></span></h1>
+    <p class="lead" data-t="lead"></p>
+  </section>
+
+  <section class="choices">
+    <a class="choice learn" href="/learn">
+      <div class="c-ico">📚</div>
+      <div class="c-title" data-t="learn"></div>
+      <div class="c-desc" data-t="learnDesc"></div>
+      <div class="c-go"><span data-t="learnGo"></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+    <div class="choice play soon" aria-disabled="true">
+      <div class="c-ico">🎮</div>
+      <div class="c-title"><span data-t="play"></span><span class="badge" data-t="soon"></span></div>
+      <div class="c-desc" data-t="playDesc"></div>
+      <div class="c-go" style="opacity:.6" data-t="playGo"></div>
+    </div>
+  </section>
+
+  <div class="section-h" data-t="levelsH"></div>
+  <section class="levels">
+    <div class="lvl" style="--lc:#21d4b4"><b>A1</b><span data-t="a1"></span></div>
+    <div class="lvl" style="--lc:#4fc3f7"><b>A2</b><span data-t="a2"></span></div>
+    <div class="lvl" style="--lc:#ffb74d"><b>B1</b><span data-t="b1"></span></div>
+    <div class="lvl" style="--lc:#ff7a18"><b>B2</b><span data-t="b2"></span></div>
+  </section>
+
+  <div class="section-h" data-t="howH"></div>
+  <section class="steps">
+    <div class="step"><div class="n">1</div><h3 data-t="s1h"></h3><p data-t="s1p"></p></div>
+    <div class="step"><div class="n">2</div><h3 data-t="s2h"></h3><p data-t="s2p"></p></div>
+    <div class="step"><div class="n">3</div><h3 data-t="s3h"></h3><p data-t="s3p"></p></div>
+  </section>
+
+  <footer><span data-t="free"></span><span class="dot">•</span>deutsch.mkanaan.de</footer>
+</div>
+
+<script>
+const LANGS = [
+  { code:"de", name:"Deutsch" }, { code:"en", name:"English" }, { code:"es", name:"Español" },
+  { code:"fr", name:"Français" }, { code:"ru", name:"Русский" }, { code:"ar", name:"العربية", rtl:true },
+  { code:"fa", name:"فارسی", rtl:true },
+];
+
+const T = {
+  de: { brand:"Deutsch lernen", eyebrow:"Deutsch als Fremdsprache", h1a:"Deutsch lernen,", h1b:"Schritt für Schritt.",
+    lead:"Übungen von A1 bis B2 und Spiele für die Klasse. Kostenlos, ohne Anmeldung, direkt auf dem Handy.",
+    learn:"Lernen", learnDesc:"Aufgaben mit Lesen, Grammatik und Hörverstehen – sortiert nach Niveau.", learnGo:"Zu den Aufgaben",
+    play:"Spielen", soon:"Bald", playDesc:"Live-Spiele in der Klasse: QR-Code scannen, Namen eingeben und gegeneinander antreten.", playGo:"Bald verfügbar",
+    levelsH:"Niveaus", a1:"Einstieg", a2:"Grundlagen", b1:"Mittelstufe", b2:"Gute Mittelstufe",
+    howH:"So funktioniert's",
+    s1h:"Niveau wählen", s1p:"Starte bei A1 oder dort, wo du gerade stehst.",
+    s2h:"In deinem Tempo üben", s2p:"Lesen, Grammatik und Hören – mit sofortigem Feedback.",
+    s3h:"Zusammen spielen", s3p:"Im Unterricht live gegeneinander spielen und Punkte sammeln.",
+    free:"Kostenlos · Keine Anmeldung" },
+  en: { brand:"Learn German", eyebrow:"German as a foreign language", h1a:"Learn German,", h1b:"step by step.",
+    lead:"Exercises from A1 to B2 and games for the classroom. Free, no sign-up, right on your phone.",
+    learn:"Learn", learnDesc:"Exercises with reading, grammar and listening – sorted by level.", learnGo:"Go to exercises",
+    play:"Play", soon:"Soon", playDesc:"Live classroom games: scan the QR code, enter your name and compete.", playGo:"Coming soon",
+    levelsH:"Levels", a1:"Beginner", a2:"Elementary", b1:"Intermediate", b2:"Upper intermediate",
+    howH:"How it works",
+    s1h:"Choose your level", s1p:"Start at A1 or wherever you are right now.",
+    s2h:"Practice at your pace", s2p:"Reading, grammar and listening – with instant feedback.",
+    s3h:"Play together", s3p:"Compete live in class and collect points.",
+    free:"Free · No sign-up" },
+  es: { brand:"Aprender alemán", eyebrow:"Alemán como lengua extranjera", h1a:"Aprende alemán,", h1b:"paso a paso.",
+    lead:"Ejercicios del A1 al B2 y juegos para la clase. Gratis, sin registro y desde el móvil.",
+    learn:"Aprender", learnDesc:"Ejercicios de lectura, gramática y comprensión auditiva, ordenados por nivel.", learnGo:"Ir a los ejercicios",
+    play:"Jugar", soon:"Pronto", playDesc:"Juegos en vivo en clase: escanea el código QR, escribe tu nombre y compite.", playGo:"Muy pronto",
+    levelsH:"Niveles", a1:"Inicial", a2:"Básico", b1:"Intermedio", b2:"Intermedio alto",
+    howH:"Cómo funciona",
+    s1h:"Elige tu nivel", s1p:"Empieza en A1 o en el nivel en el que estés.",
+    s2h:"Practica a tu ritmo", s2p:"Lectura, gramática y audición, con respuesta inmediata.",
+    s3h:"Jugad juntos", s3p:"Competid en vivo en clase y sumad puntos.",
+    free:"Gratis · Sin registro" },
+  fr: { brand:"Apprendre l'allemand", eyebrow:"Allemand langue étrangère", h1a:"Apprends l'allemand,", h1b:"pas à pas.",
+    lead:"Des exercices de A1 à B2 et des jeux pour la classe. Gratuit, sans inscription, directement sur ton téléphone.",
+    learn:"Apprendre", learnDesc:"Exercices de lecture, de grammaire et de compréhension orale, classés par niveau.", learnGo:"Voir les exercices",
+    play:"Jouer", soon:"Bientôt", playDesc:"Jeux en direct en classe : scanne le QR code, entre ton prénom et affronte les autres.", playGo:"Bientôt disponible",
+    levelsH:"Niveaux", a1:"Débutant", a2:"Élémentaire", b1:"Intermédiaire", b2:"Intermédiaire avancé",
+    howH:"Comment ça marche",
+    s1h:"Choisis ton niveau", s1p:"Commence au A1 ou là où tu en es.",
+    s2h:"Entraîne-toi à ton rythme", s2p:"Lecture, grammaire et écoute, avec un retour immédiat.",
+    s3h:"Jouez ensemble", s3p:"Affrontez-vous en direct en classe et gagnez des points.",
+    free:"Gratuit · Sans inscription" },
+  ru: { brand:"Учим немецкий", eyebrow:"Немецкий как иностранный", h1a:"Учи немецкий", h1b:"шаг за шагом.",
+    lead:"Упражнения от A1 до B2 и игры для класса. Бесплатно, без регистрации, прямо в телефоне.",
+    learn:"Учиться", learnDesc:"Задания на чтение, грамматику и аудирование – по уровням.", learnGo:"К заданиям",
+    play:"Играть", soon:"Скоро", playDesc:"Игры в классе в реальном времени: отсканируй QR-код, введи имя и соревнуйся.", playGo:"Скоро",
+    levelsH:"Уровни", a1:"Начальный", a2:"Элементарный", b1:"Средний", b2:"Выше среднего",
+    howH:"Как это работает",
+    s1h:"Выбери уровень", s1p:"Начни с A1 или с того уровня, где ты сейчас.",
+    s2h:"Занимайся в своём темпе", s2p:"Чтение, грамматика и аудирование – с мгновенной проверкой.",
+    s3h:"Играйте вместе", s3p:"Соревнуйтесь в классе и набирайте очки.",
+    free:"Бесплатно · Без регистрации" },
+  ar: { brand:"تعلّم الألمانية", eyebrow:"الألمانية كلغة أجنبية", h1a:"تعلّم الألمانية", h1b:"خطوة بخطوة.",
+    lead:"تمارين من مستوى A1 إلى B2 وألعاب للصف. مجاناً، بدون تسجيل، ومباشرةً على هاتفك.",
+    learn:"تعلّم", learnDesc:"تمارين في القراءة والقواعد والاستماع، مرتّبة حسب المستوى.", learnGo:"إلى التمارين",
+    play:"العب", soon:"قريباً", playDesc:"ألعاب مباشرة في الصف: امسح رمز QR، اكتب اسمك، ونافس زملاءك.", playGo:"قريباً",
+    levelsH:"المستويات", a1:"مبتدئ", a2:"أساسي", b1:"متوسط", b2:"فوق المتوسط",
+    howH:"كيف يعمل",
+    s1h:"اختر مستواك", s1p:"ابدأ من A1 أو من المستوى الذي وصلت إليه.",
+    s2h:"تدرّب على راحتك", s2p:"قراءة وقواعد واستماع، مع تصحيح فوري.",
+    s3h:"العبوا معاً", s3p:"تنافسوا مباشرةً في الصف واجمعوا النقاط.",
+    free:"مجاني · بدون تسجيل" },
+  fa: { brand:"یادگیری آلمانی", eyebrow:"آلمانی به‌عنوان زبان خارجی", h1a:"آلمانی یاد بگیر،", h1b:"قدم به قدم.",
+    lead:"تمرین‌ها از سطح A1 تا B2 و بازی برای کلاس. رایگان، بدون ثبت‌نام، مستقیم روی گوشی.",
+    learn:"یادگیری", learnDesc:"تمرین‌های خواندن، دستور زبان و شنیداری، مرتب‌شده بر اساس سطح.", learnGo:"رفتن به تمرین‌ها",
+    play:"بازی", soon:"به‌زودی", playDesc:"بازی زنده در کلاس: کد QR را اسکن کن، اسمت را بنویس و رقابت کن.", playGo:"به‌زودی",
+    levelsH:"سطح‌ها", a1:"مبتدی", a2:"مقدماتی", b1:"متوسط", b2:"بالاتر از متوسط",
+    howH:"چطور کار می‌کند",
+    s1h:"سطحت را انتخاب کن", s1p:"از A1 شروع کن یا از سطحی که الان در آن هستی.",
+    s2h:"با سرعت خودت تمرین کن", s2p:"خواندن، دستور زبان و شنیدن، با بازخورد فوری.",
+    s3h:"با هم بازی کنید", s3p:"در کلاس به‌صورت زنده رقابت کنید و امتیاز جمع کنید.",
+    free:"رایگان · بدون ثبت‌نام" },
+};
+
+function detect() {
+  try { const s = localStorage.getItem("lang"); if (s && T[s]) return s; } catch {}
+  const q = new URLSearchParams(location.search).get("lang"); if (q && T[q]) return q;
+  for (const l of navigator.languages || [navigator.language]) { const c = (l || "").slice(0, 2).toLowerCase(); if (T[c]) return c; }
+  return "de";
+}
+
+const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu");
+menu.innerHTML = LANGS.map(l => `<button role="option" data-lang="${l.code}" lang="${l.code}" dir="${l.rtl ? "rtl" : "ltr"}">${l.name}<small>${l.code}</small></button>`).join("");
+
+function apply(code) {
+  const t = T[code], meta = LANGS.find(l => l.code === code);
+  document.documentElement.lang = code;
+  document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  document.title = t.brand;
+  document.getElementById("langName").textContent = meta.name;
+  menu.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(b.dataset.lang === code)));
+  try { localStorage.setItem("lang", code); } catch {}
+}
+
+btn.addEventListener("click", e => { e.stopPropagation(); const o = menu.classList.toggle("open"); btn.setAttribute("aria-expanded", String(o)); });
+menu.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; apply(b.dataset.lang); menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+document.addEventListener("click", () => { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") menu.classList.remove("open"); });
+
+apply(detect());
+</script>
+</body>
+</html>
